@@ -168,15 +168,15 @@ async function main() {
   // Dialogues go through the same checks; their lines are shown to the
   // reviewer as scenes (onscreen = speaker, voiceover = line, visual = scene).
   const dialogues = content.dialogues.slice(0, nD).map((d, i) => ({
-    id: `d${i + 1}`, format: 'video', style: i < mix.animatedVideos ? 'animated' : 'storybook',
+    id: `${TOPUP ? 'tu-' : ''}d${i + 1}`, format: 'video', style: i < mix.animatedVideos ? 'animated' : 'storybook',
     title: d.title, angle: d.angle, hook: d.hook, setting: d.setting, caption: d.caption,
     motions: d.lines.map(l => l.motion),
     scenes: d.lines.map(l => ({ onscreen: l.speaker, voiceover: l.line, visual: l.scene })),
   }));
   let pieces = [
-    ...content.videos.slice(0, nV).map((v, i) => Object.assign(v, { id: `v${i + 1}`, format: 'video', style: 'branded' })),
+    ...content.videos.slice(0, nV).map((v, i) => Object.assign(v, { id: `${TOPUP ? 'tu-' : ''}v${i + 1}`, format: 'video', style: 'branded' })),
     ...dialogues,
-    ...content.carousels.slice(0, nC).map((c, i) => Object.assign(c, { id: `c${i + 1}`, format: 'carousel' })),
+    ...content.carousels.slice(0, nC).map((c, i) => Object.assign(c, { id: `${TOPUP ? 'tu-' : ''}c${i + 1}`, format: 'carousel' })),
   ];
   pieces = await checkAll(pieces, { dates: inputs.brief.exam_dates || [] });
   // Turn reviewed dialogue scenes back into lines.

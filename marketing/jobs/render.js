@@ -78,9 +78,13 @@ const CHAR_REF = path.join(__dirname, '..', 'assets', 'characters.png');
 const STYLE = '3D animated cartoon style, cinematic lighting, vertical 9:16 composition with the characters in the middle third, appealing stylised proportions, original characters. Plain unbranded props. No text, no readable writing, no logos, no watermark.';
 const dialogueCache = new Map(); // pieceKey → {video, cover, duration, mode}
 
+// A piece is unique per week AND batch (Monday batch vs Thursday top-up reuse ids like v1/d1).
+function pieceKeyOf(post) { const s = post.script || {}; return `${post.week}|${s.batch || "weekly"}|${s.piece || post.title}`; }
+const dirKey = k => require("crypto").createHash("sha1").update(k).digest("hex").slice(0, 16);
+
 async function renderDialogue(post, dir) {
   const s = post.script;
-  const pieceKey = `${post.week}|${s.piece || post.title}`;
+  const pieceKey = pieceKeyOf(post);
   if (dialogueCache.has(pieceKey)) return dialogueCache.get(pieceKey);
   fs.mkdirSync(dir, { recursive: true });
   const looks = Object.values(config.characters).map(c => c.look).join('; ');
@@ -137,7 +141,7 @@ async function ensureStyle(db, post) {
   const list = post.format === 'video' ? (post.script.scenes || []) : (post.script.slides || []);
   if (!list.length || list.every(x => x.emoji !== undefined)) return;
   const lines = list.map(x => post.format === 'video' ? x.onscreen : (x.headline || x.title));
-  const key = `${post.week}|${post.script.piece || post.title}|${post.format}`;
+  const key = `${pieceKeyOf(post)}|${post.format}`;
   const styled = await enrich(lines, key);
   list.forEach((x, i) => { x.emoji = styled[i].emoji; x.highlight = styled[i].highlight; });
   if (!LOCAL) await db.from('mkt_posts').update({ script: post.script }).eq('id', post.id);
@@ -151,7 +155,7 @@ async function renderPost(db, post, tmp) {
 
   const style = (post.script && post.script.style) || 'branded';
   if (post.format === 'video' && (style === 'storybook' || style === 'animated')) {
-    const r = await renderDialogue(post, path.join(tmp, 'dlg-' + Buffer.from(`${post.week}|${post.script.piece || post.title}`).toString('hex').slice(0, 24)));
+    const r = await renderDialogue(post, path.join(tmp, 'dlg-' + dirKey(pieceKeyOf(post))));
     const v = await save(db, r.video, `${base}/video.mp4`, 'video/mp4');
     const c = await save(db, r.cover, `${base}/cover.png`, 'image/png');
     media.push({ kind: 'video', path: v.path, duration: +r.duration.toFixed(1), bytes: fs.statSync(r.video).size, style });
@@ -164,8 +168,8 @@ async function renderPost(db, post, tmp) {
   if (post.format === 'video') {
     const scenes = (post.script && post.script.scenes) || [];
     if (!scenes.length) throw new Error('no scenes in script');
-    const pieceKey = `${post.week}|${(post.script && post.script.piece) || post.title}`;
-    const audio = await voiceFor(pieceKey, scenes, path.join(tmp, 'vo-' + Buffer.from(pieceKey).toString('hex').slice(0, 24)));
+    const pieceKey = pieceKeyOf(post);
+    const audio = await voiceFor(pieceKey, scenes, path.join(tmp, 'vo-' + dirKey(pieceKey)));
     const out = path.join(dir, 'video.mp4');
     const res = await buildVideo({
       scenes: scenes.map((s, i) => ({ onscreen: s.onscreen, highlight: s.highlight, emoji: s.emoji, audio: audio[i] })),
