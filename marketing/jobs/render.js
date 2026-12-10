@@ -95,10 +95,18 @@ async function renderDialogue(post, dir) {
 
   // 1. One cartoon scene per line, all from the same character reference.
   const images = await pool(s.lines, 3, async (l, i) => {
-    const r = await fal.call('fal-ai/nano-banana/edit', {
-      prompt: `Use the two characters from the reference image exactly as designed (${looks}). Setting, identical in every image: ${s.setting}. ${l.scene} ${STYLE}`,
+    const ask = scene => fal.call('fal-ai/nano-banana/edit', {
+      prompt: `Use the two characters from the reference image exactly as designed (${looks}). Setting, identical in every image: ${s.setting}. ${scene} ${STYLE}`,
       image_urls: [ref], num_images: 1, output_format: 'png', aspect_ratio: '9:16',
     });
+    let r;
+    try { r = await ask(l.scene); }
+    catch (e) {
+      // The image model sometimes refuses a scene ("did not generate the expected
+      // output"); retry once with a plain, neutral description of the moment.
+      if (!/did not generate|unsafe|could not|422/i.test(e.message)) throw e;
+      r = await ask(`Both characters together, ${l.speaker} is talking with a friendly expression and natural hand gesture, the other listens.`);
+    }
     return fal.download(r.images[0].url, path.join(dir, `scene-${i + 1}.png`));
   });
 
