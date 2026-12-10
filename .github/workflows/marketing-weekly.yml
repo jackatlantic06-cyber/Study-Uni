@@ -9,8 +9,10 @@ on:
   schedule:
     - cron: '0 5 * * 1'
     - cron: '0 6 * * 1'
+    - cron: '0 12 * * 1'
     - cron: '0 5 * * 4'
     - cron: '0 6 * * 4'
+    - cron: '0 12 * * 4'
   workflow_dispatch:
     inputs:
       force:
@@ -54,9 +56,12 @@ jobs:
             echo "go=true" >> "$GITHUB_OUTPUT"
             echo "topup=${{ inputs.topup }}" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          H=$(TZ=Europe/Dublin date +%H); D=$(TZ=Europe/Dublin date +%u)
+          # GitHub often starts scheduled runs hours late, so accept any time
+          # from 06:00 on the right day. The jobs themselves skip work that's
+          # already done (brief exists / week's posts exist / top-up made today).
+          H=$(TZ=Europe/Dublin date +%-H); D=$(TZ=Europe/Dublin date +%u)
           echo "Dublin hour: $H, weekday: $D"
-          if [ "$H" = "06" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$H" -ge 6 ] && { [ "$D" = "1" ] || [ "$D" = "4" ]; }; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
           if [ "$D" = "4" ]; then echo "topup=true" >> "$GITHUB_OUTPUT"; else echo "topup=false" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
