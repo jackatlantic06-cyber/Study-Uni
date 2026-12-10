@@ -10,6 +10,7 @@ const path = require('path');
 const { flags } = require('../lib/env');
 const { campaign, dublinDate } = require('../lib/time');
 const { currentSeason } = require('../lib/season');
+const { plan } = require('../lib/variety');
 const { postKey, trackedLink } = require('../lib/links');
 const { askJson, costReport } = require('../lib/claude');
 const { checkAll } = require('../lib/compliance');
@@ -80,14 +81,18 @@ function scriptFor(piece) {
     const lines = piece.lines.map(l => ({ speaker: l.speaker, line: withLink(l.line, 'study-uni dot ie'), scene: l.scene, motion: l.motion }));
     return {
       piece: piece.id, style: piece.style, angle: piece.angle, setting: piece.setting, lines,
+      cast: piece.cast, format_id: piece.slot && piece.slot.format.id, topic: piece.slot && piece.slot.topic,
       // for the dashboard's "Script" view
       scenes: lines.map(l => ({ text: `${l.speaker}: ${l.line}`, onscreen: l.speaker, voiceover: l.line })),
     };
   }
   if (piece.format === 'video') {
-    return { piece: piece.id, style: 'branded', duration_seconds: piece.duration_seconds, angle: piece.angle, scenes: piece.scenes.map(s => ({ text: s.voiceover, voiceover: s.voiceover, onscreen: s.onscreen, visual: s.visual })) };
+    const sl = piece.slot || {};
+    return { piece: piece.id, style: 'branded', duration_seconds: piece.duration_seconds, angle: piece.angle,
+      format_id: sl.format && sl.format.id, badge: sl.format && sl.format.badge, topic: sl.topic, theme: sl.theme, narrator: sl.narrator,
+      scenes: piece.scenes.map(s => ({ text: s.voiceover, voiceover: s.voiceover, onscreen: s.onscreen, visual: s.visual })) };
   }
-  return { piece: piece.id, angle: piece.angle, slides: piece.slides.map(s => ({ title: s.headline, headline: s.headline, body: s.body })) };
+  return { piece: piece.id, angle: piece.angle, topic: piece.slot && piece.slot.topic, slides: piece.slides.map(s => ({ title: s.headline, headline: s.headline, body: s.body })) };
 }
 
 // Well-covered modules (most courses, then most papers) for scripts to mention.
@@ -99,6 +104,23 @@ function popularModules(n = 120) {
 }
 
 const TOPUP = process.argv.includes('--topup');
+
+// Formats/topics/settings used in the last 14 days (to rotate away from them).
+async function recentVariety() {
+  const out = { formats: new Set(), topics: new Set(), settings: new Set() };
+  if (flags.dryRun && !process.env.SUPABASE_SERVICE_ROLE_KEY) return out;
+  try {
+    const { db } = require('../lib/db');
+    const { data } = await db().from('mkt_posts').select('script').gte('created_at', new Date(Date.now() - 14 * 86400000).toISOString());
+    for (const r of data || []) {
+      const s = r.script || {};
+      if (s.format_id) out.formats.add(s.format_id);
+      if (s.topic) out.topics.add(s.topic);
+      if (s.setting) out.settings.add(s.setting);
+    }
+  } catch (_) {}
+  return out;
+}
 
 // Hooks/titles already queued or posted this week, so a top-up doesn't repeat them.
 async function existingHooks(week) {
@@ -144,7 +166,18 @@ async function main() {
     (seasonMix ? ` (${season.name})` : learnedMix ? " (from last Sunday's results)" : ' (default)'));
   const alreadyThisWeek = await existingHooks(week);
   const nV = mix.brandedVideos, nD = mix.storybookVideos + mix.animatedVideos, nC = mix.carousels;
-  const cast = Object.entries(config.characters).map(([n, c]) => `- ${c.look}`).join('\n');
+  const cast = Object.entries(config.casts).map(([k, c]) => `${c.members.join(' & ')}: ${c.note}\n` + c.members.map(m => `  - ${config.characters[m].look}`).join('\n')).join('\n');
+
+  // Variety: every slot gets its own format, topic, look/voice (branded) or
+  // cast/setting (dialogue), avoiding what was used in the last two weeks.
+  const recent = await recentVariety();
+  const seed = Math.floor(Date.now() / 86400000) * 31 + (TOPUP ? 97 : 0);
+  const slots = plan({ branded: nV, dialogues: nD, carousels: nC, casts: config.casts, recent, seed });
+  const slotText = [
+    ...slots.branded.map((s, i) => `videos[${i}] — FORMAT "${s.format.badge}": ${s.format.how} TOPIC: ${s.topic}.`),
+    ...slots.dialogues.map((s, i) => `dialogues[${i}] — CAST: ${config.casts[s.cast].members.join(' & ')}. FORMAT: ${s.format.how} TOPIC: ${s.topic}. SETTING (use exactly): ${s.setting}.${i < mix.animatedVideos ? ' This one is ANIMATED: build in big physical moments (gestures, reactions, a kick, a trip).' : ''}`),
+    ...slots.carousels.map((s, i) => `carousels[${i}] — TOPIC: ${s.topic}.`),
+  ].join('\n');
 
   const content = await askJson({
     system: prompt('brand.md') + '\n\n' + prompt('create.md'),
@@ -153,9 +186,10 @@ async function main() {
     maxTokens: 32000,
     prompt: [
       `Week ${week}. Today (Irish time): ${dublinDate()}.`,
-      `Write exactly ${nV} BRANDED videos (in "videos"), ${nD} DIALOGUE videos with Abbey and Harry (in "dialogues"), and ${nC} carousels. Wherever the short link should appear (branded final scene, carousel last slide, every caption), write the literal placeholder ${LINK} — it is replaced with each post's own link. Dialogue lines never contain the placeholder; they say "study-uni dot ie".`,
-      `Order "dialogues" so the ${mix.animatedVideos} that would gain most from real character movement (physical comedy, big reactions, handing over a phone) come FIRST — those get fully animated.`,
-      `Cast (keep their look exactly; you only describe actions/expressions):\n${cast}`,
+      `Write exactly ${nV} BRANDED videos (in "videos"), ${nD} DIALOGUE videos (in "dialogues"), and ${nC} carousels, in this order. Wherever the link should appear (branded final scene, carousel last slide, every caption), write the literal placeholder ${LINK}. Dialogue lines never contain the placeholder; they say "study-uni dot ie".`,
+      `EACH SLOT HAS AN ASSIGNED FORMAT, TOPIC (and cast/setting for dialogues). Follow them exactly — they exist so the week has real variety:\n${slotText}`,
+      'VARIETY RULES: no two posts share a hook structure or opening words; "finding papers / broken group-chat links" may be the main idea of at most ONE post; vary the call to action wording (not always "free with your UCC email"); vary emotional tone (funny, calm, urgent, wholesome, cheeky).',
+      `Casts (keep their look exactly; you only describe actions/expressions; speakers must be the slot's cast):\n${cast}`,
       season ? `Season: ${season.name}. ${season.note}` : '',
       alreadyThisWeek.length ? `Already made this week — do NOT repeat these angles or hooks:\n${alreadyThisWeek.map(h => '- ' + h).join('\n')}` : '',
       `If you name a module, use ONLY a code from this list (modules that really have past papers on study-uni.ie: code — name — number of papers). Never invent or guess module codes:\n${popularModules()}`,
@@ -169,21 +203,26 @@ async function main() {
   // reviewer as scenes (onscreen = speaker, voiceover = line, visual = scene).
   const dialogues = content.dialogues.slice(0, nD).map((d, i) => ({
     id: `${TOPUP ? 'tu-' : ''}d${i + 1}`, format: 'video', style: i < mix.animatedVideos ? 'animated' : 'storybook',
-    title: d.title, angle: d.angle, hook: d.hook, setting: d.setting, caption: d.caption,
+    slot: slots.dialogues[i], cast: slots.dialogues[i].cast,
+    title: d.title, angle: d.angle, hook: d.hook, setting: slots.dialogues[i].setting || d.setting, caption: d.caption,
     motions: d.lines.map(l => l.motion),
     scenes: d.lines.map(l => ({ onscreen: l.speaker, voiceover: l.line, visual: l.scene })),
   }));
   let pieces = [
-    ...content.videos.slice(0, nV).map((v, i) => Object.assign(v, { id: `${TOPUP ? 'tu-' : ''}v${i + 1}`, format: 'video', style: 'branded' })),
+    ...content.videos.slice(0, nV).map((v, i) => Object.assign(v, { id: `${TOPUP ? 'tu-' : ''}v${i + 1}`, format: 'video', style: 'branded', slot: slots.branded[i] })),
     ...dialogues,
-    ...content.carousels.slice(0, nC).map((c, i) => Object.assign(c, { id: `${TOPUP ? 'tu-' : ''}c${i + 1}`, format: 'carousel' })),
+    ...content.carousels.slice(0, nC).map((c, i) => Object.assign(c, { id: `${TOPUP ? 'tu-' : ''}c${i + 1}`, format: 'carousel', slot: slots.carousels[i] })),
   ];
-  pieces = await checkAll(pieces, { dates: inputs.brief.exam_dates || [] });
+  pieces = await checkAll(pieces, {
+    dates: inputs.brief.exam_dates || [],
+    ownerBrief: 'Approved casts: Abbey & Harry, and High Kick Kev & Sarah (created by the founder; Kev\'s over-the-top coach persona, catchphrases, high kicks and introducing himself as "High Kick Kev" are approved). Each post has an assigned format (myth vs fact, quiz, POV, ranking, etc.) chosen for variety — judge the script within its format.',
+  });
   // Turn reviewed dialogue scenes back into lines.
   for (const p of pieces) {
     if (p.style !== 'animated' && p.style !== 'storybook') continue;
+    const members = config.casts[p.cast].members;
     p.lines = p.scenes.map((s, i) => ({
-      speaker: CHAR_NAMES.includes(s.onscreen) ? s.onscreen : CHAR_NAMES[i % CHAR_NAMES.length],
+      speaker: members.includes(s.onscreen) ? s.onscreen : members[i % members.length],
       line: s.voiceover, scene: s.visual, motion: p.motions[i] || p.motions[p.motions.length - 1] || 'subtle natural motion',
     }));
   }

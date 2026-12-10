@@ -48,7 +48,7 @@ async function save(db, localFile, storagePath, contentType) {
 // so it is generated once per piece and reused. Each line is generated with
 // the lines around it as context so the voice stays consistent.
 const voiceCache = new Map();
-async function voiceFor(pieceKey, scenes, dir) {
+async function voiceFor(pieceKey, scenes, dir, narrator) {
   if (voiceCache.has(pieceKey)) return voiceCache.get(pieceKey);
   fs.mkdirSync(dir, { recursive: true });
   const text = s => (s && (s.voiceover || s.text)) || '';
@@ -56,6 +56,7 @@ async function voiceFor(pieceKey, scenes, dir) {
   for (let i = 0; i < scenes.length; i++) {
     audio.push(await voice.speak(text(scenes[i]), path.join(dir, `vo-${i}.mp3`), {
       speed: config.voiceSpeed.branded,
+      ...(narrator ? { voiceId: narrator.voiceId, voiceName: narrator.voiceName } : {}),
       previous: scenes.slice(0, i).map(text).join(' ') || undefined,
       next: scenes.slice(i + 1).map(text).join(' ') || undefined,
     }));
@@ -74,7 +75,8 @@ async function pool(items, n, fn) {
 }
 
 // ── Dialogue (cartoon) videos ─────────────────────────────────────────────
-const CHAR_REF = path.join(__dirname, '..', 'assets', 'characters.png');
+const ASSETS = path.join(__dirname, '..', 'assets');
+function castOf(script) { return config.casts[script.cast] || config.casts['abbey-harry']; }
 const STYLE = '3D animated cartoon style, cinematic lighting, vertical 9:16 composition with the characters in the middle third, appealing stylised proportions, original characters. Plain unbranded props. No text, no readable writing, no logos, no watermark.';
 const dialogueCache = new Map(); // pieceKey → {video, cover, duration, mode}
 
@@ -87,8 +89,9 @@ async function renderDialogue(post, dir) {
   const pieceKey = pieceKeyOf(post);
   if (dialogueCache.has(pieceKey)) return dialogueCache.get(pieceKey);
   fs.mkdirSync(dir, { recursive: true });
-  const looks = Object.values(config.characters).map(c => c.look).join('; ');
-  const ref = fal.dataUri(CHAR_REF);
+  const castCfg = castOf(s);
+  const looks = castCfg.members.map(m => config.characters[m].look).join('; ');
+  const ref = fal.dataUri(path.join(__dirname, '..', castCfg.ref));
 
   // 1. One cartoon scene per line, all from the same character reference.
   const images = await pool(s.lines, 3, async (l, i) => {
@@ -105,7 +108,7 @@ async function renderDialogue(post, dir) {
   for (let i = 0; i < s.lines.length; i++) {
     const c = config.characters[s.lines[i].speaker] || Object.values(config.characters)[i % 2];
     audio.push(await voice.speak(spoken[i], path.join(dir, `line-${i + 1}.mp3`), {
-      voiceId: c.voiceId, voiceName: c.voiceName, speed: config.voiceSpeed.dialogue,
+      voiceId: c.voiceId, voiceName: c.voiceName, speed: c.speed || config.voiceSpeed.dialogue,
       previous: spoken.slice(0, i).join(' ') || undefined, next: spoken.slice(i + 1).join(' ') || undefined,
     }));
   }
@@ -169,11 +172,12 @@ async function renderPost(db, post, tmp) {
     const scenes = (post.script && post.script.scenes) || [];
     if (!scenes.length) throw new Error('no scenes in script');
     const pieceKey = pieceKeyOf(post);
-    const audio = await voiceFor(pieceKey, scenes, path.join(tmp, 'vo-' + dirKey(pieceKey)));
+    const audio = await voiceFor(pieceKey, scenes, path.join(tmp, 'vo-' + dirKey(pieceKey)), post.script.narrator);
     const out = path.join(dir, 'video.mp4');
     const res = await buildVideo({
       scenes: scenes.map((s, i) => ({ onscreen: s.onscreen, highlight: s.highlight, emoji: s.emoji, audio: audio[i] })),
       aiLabel: post.ai_label, workDir: path.join(dir, 'frames'), outFile: out,
+      look: post.script.theme, badge: post.script.badge,
     });
     const v = await save(db, out, `${base}/video.mp4`, 'video/mp4');
     const c = await save(db, res.cover, `${base}/cover.png`, 'image/png');

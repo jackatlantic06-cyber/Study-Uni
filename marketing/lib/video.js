@@ -48,7 +48,7 @@ const PAD = 0.45;      // pause after each scene
 const END_HOLD = 1.6;  // hold the last scene (CTA) a bit longer
 
 // scenes: [{ onscreen, audio: {file, duration, words} }]
-async function buildVideo({ scenes, aiLabel, workDir, outFile }) {
+async function buildVideo({ scenes, aiLabel, workDir, outFile, look, badge }) {
   fs.mkdirSync(workDir, { recursive: true });
   const concat = [];
   let frameNo = 0, total = 0;
@@ -67,7 +67,7 @@ async function buildVideo({ scenes, aiLabel, workDir, outFile }) {
       const start = b === 0 ? 0 : beats[b].at;
       const end = b === beats.length - 1 ? dur : beats[b + 1].at;
       const png = path.join(workDir, `f${String(frameNo++).padStart(4, '0')}.png`);
-      fs.writeFileSync(png, await renderVideoFrame({ onscreen: sc.onscreen, highlight: sc.highlight, emoji: sc.emoji, caption: beats[b].caption, index: s, total: scenes.length, aiLabel }));
+      fs.writeFileSync(png, await renderVideoFrame({ onscreen: sc.onscreen, highlight: sc.highlight, emoji: sc.emoji, caption: beats[b].caption, index: s, total: scenes.length, aiLabel, look, badge: s === 0 ? badge : null }));
       concat.push({ png, dur: Math.max(0.04, end - start) });
     }
   }

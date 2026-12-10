@@ -97,12 +97,35 @@ const THEMES = [
 ];
 const blob = ([x, y, d, c]) => h('div', { position: 'absolute', left: x, top: y, width: d, height: d, borderRadius: d / 2, background: c });
 
+// Whole-video looks, so a week of branded videos doesn't all look the same.
+const AMBER = '#f59e0b';
+const LOOKS = {
+  navy: { scenes: THEMES, text: BRAND.white, dark: true, accent: BRAND.blue, badge: { background: 'rgba(255,255,255,0.14)', color: BRAND.white } },
+  blue: { scenes: [THEMES[1], THEMES[3]], text: BRAND.white, dark: true, accent: BRAND.navy, badge: { background: BRAND.white, color: BRAND.blueD } },
+  light: {
+    scenes: [
+      { bg: `linear-gradient(165deg, ${BRAND.white} 0%, ${BRAND.sky} 100%)`, blobs: [[600, 1150, 900, 'rgba(37,99,235,0.10)'], [-260, -160, 600, 'rgba(147,197,253,0.25)']], hl: { background: BRAND.blue, color: BRAND.white } },
+      { bg: `linear-gradient(200deg, ${BRAND.sky} 0%, ${BRAND.white} 100%)`, blobs: [[-300, 1200, 860, 'rgba(37,99,235,0.08)'], [640, -120, 560, 'rgba(15,23,42,0.05)']], hl: { background: BRAND.navy, color: BRAND.white } },
+    ],
+    text: BRAND.ink, dark: false, accent: BRAND.blue, badge: { background: BRAND.navy, color: BRAND.white },
+  },
+  alert: {
+    scenes: [
+      { bg: `linear-gradient(170deg, ${BRAND.navy} 0%, #111827 100%)`, blobs: [[620, 1100, 900, 'rgba(245,158,11,0.16)'], [-260, -160, 600, 'rgba(245,158,11,0.08)']], hl: { background: AMBER, color: BRAND.navy } },
+      { bg: `linear-gradient(190deg, #111827 0%, ${BRAND.deep} 100%)`, blobs: [[-300, 1250, 820, 'rgba(245,158,11,0.14)'], [640, 200, 520, 'rgba(255,255,255,0.05)']], hl: { background: AMBER, color: BRAND.navy } },
+    ],
+    text: BRAND.white, dark: true, accent: AMBER, badge: { background: AMBER, color: BRAND.navy },
+  },
+};
+
 const SAFE_W = 1080 - 90 - 150; // keep clear of TikTok/Reels side buttons
 
 // ── Video frame: 1080x1920 ───────────────────────────────────────────────
 // caption: [{word, active}] — the spoken word is lit up.
-async function videoFrame({ onscreen, highlight, emoji, caption, index, total, aiLabel }) {
-  const theme = index === total - 1 ? THEMES[1] : THEMES[index % THEMES.length];
+// look: navy | blue | light | alert; badge: format label like "MYTH vs FACT".
+async function videoFrame({ onscreen, highlight, emoji, caption, index, total, aiLabel, look, badge }) {
+  const L = LOOKS[look] || LOOKS.navy;
+  const theme = L === LOOKS.navy && index === total - 1 ? THEMES[1] : L.scenes[index % L.scenes.length];
   const { text, link } = splitLink(onscreen);
   const isHook = index === 0, isEnd = index === total - 1;
   const size = fit(text, isHook ? [[18, 124], [32, 108], [48, 92], [70, 78], [999, 66]] : [[18, 112], [32, 96], [48, 84], [70, 72], [999, 62]]);
@@ -113,18 +136,19 @@ async function videoFrame({ onscreen, highlight, emoji, caption, index, total, a
     // header
     h('div', { position: 'absolute', left: 90, top: 190, width: SAFE_W, flexDirection: 'column' },
       h('div', { justifyContent: 'space-between', alignItems: 'center' },
-        brandBar(true),
-        aiLabel ? h('div', { fontSize: 26, color: BRAND.muted, fontWeight: 600, border: '2px solid rgba(203,213,225,0.5)', borderRadius: 999, padding: '6px 16px' }, 'AI voice') : null,
+        brandBar(L.dark),
+        aiLabel ? h('div', { fontSize: 26, color: L.dark ? BRAND.muted : BRAND.slate, fontWeight: 600, border: `2px solid ${L.dark ? 'rgba(203,213,225,0.5)' : 'rgba(100,116,139,0.5)'}`, borderRadius: 999, padding: '6px 16px' }, 'AI voice') : null,
       ),
       h('div', { gap: 10, marginTop: 34 }, Array.from({ length: total }, (_, i) =>
-        h('div', { width: i === index ? 90 : 54, height: 10, borderRadius: 5, background: i <= index ? BRAND.white : 'rgba(255,255,255,0.22)' }))),
+        h('div', { width: i === index ? 90 : 54, height: 10, borderRadius: 5, background: i <= index ? (L.dark ? BRAND.white : BRAND.navy) : (L.dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.15)') }))),
+      badge ? h('div', { alignSelf: 'flex-start', marginTop: 28, fontSize: 34, fontWeight: 800, letterSpacing: 1, padding: '10px 22px', borderRadius: 12, ...L.badge }, badge) : null,
     ),
     // emoji + main text
-    h('div', { position: 'absolute', left: 90, top: 400, width: SAFE_W, height: 760, flexDirection: 'column', justifyContent: 'center' },
+    h('div', { position: 'absolute', left: 90, top: badge ? 450 : 400, width: SAFE_W, height: badge ? 720 : 760, flexDirection: 'column', justifyContent: 'center' },
       e ? img(e, { width: isHook ? 190 : 170, height: isHook ? 190 : 170, marginBottom: 36 }) : null,
-      text ? richText(text, highlight, { fontSize: size, fontWeight: 800, color: BRAND.white, lineHeight: 1.12, letterSpacing: -2 }, theme.hl) : null,
+      text ? richText(text, highlight, { fontSize: size, fontWeight: 800, color: L.text, lineHeight: 1.12, letterSpacing: -2 }, theme.hl) : null,
       link ? linkPill(true, arrow) : null,
-      isEnd && link ? h('div', { fontSize: 40, fontWeight: 600, color: BRAND.muted, marginTop: 26 }, 'Free to sign up with your UCC email') : null,
+      isEnd && link ? h('div', { fontSize: 40, fontWeight: 600, color: L.dark ? BRAND.muted : BRAND.slate, marginTop: 26 }, 'Free to sign up with your UCC email') : null,
     ),
     // captions
     caption && caption.length ? h('div', { position: 'absolute', left: 90, top: 1215, width: SAFE_W, justifyContent: 'center' },

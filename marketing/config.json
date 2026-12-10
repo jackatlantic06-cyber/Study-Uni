@@ -47,6 +47,32 @@
       "voiceId": "IKne3meq5aSn9XLyUdCD",
       "voiceName": "Charlie",
       "color": "#2563eb"
+    },
+    "Kev": {
+      "look": "High Kick Kev: tall lanky man, big spiky ginger hair, thick ginger moustache, red sweatband headband, red-and-white retro tracksuit, whistle on a cord, white high-top trainers",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "voiceName": "George",
+      "color": "#dc2626",
+      "speed": 0.95
+    },
+    "Sarah": {
+      "look": "Sarah: 20-year-old student, long dark brown hair in a high ponytail, small gold hoops, mustard-yellow jumper under a denim jacket, black leggings, white trainers",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "voiceName": "Alice",
+      "color": "#7c3aed"
+    }
+  },
+
+  "casts": {
+    "abbey-harry": {
+      "members": ["Abbey", "Harry"],
+      "ref": "assets/characters.png",
+      "note": "Abbey: organised-ish but panics before exams, dry humour. Harry: laid-back, always has a shortcut, a bit smug. Friends; banter, not arguing."
+    },
+    "kev-sarah": {
+      "members": ["Kev", "Sarah"],
+      "ref": "assets/kev-sarah.png",
+      "note": "High Kick Kev: an over-the-top, high-kicking revision coach — loud, kind, full of catchphrases; he introduces himself as \"High Kick Kev\" and usually signs off with a kick (that sometimes goes wrong). Sarah: a sharp, slightly unimpressed student who keeps him grounded."
     }
   },
 
