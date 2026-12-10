@@ -4,8 +4,8 @@ name: Marketing — Sunday learning
 # write the "what worked" note and set next week's mix for Monday.
 on:
   schedule:
-    - cron: '0 19 * * 0'
-    - cron: '0 20 * * 0'
+    - cron: '0 12 * * 0'
+    - cron: '0 18 * * 0'
   workflow_dispatch:
 
 concurrency:
@@ -28,13 +28,13 @@ jobs:
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
     steps:
-      - name: Only run at 20:00 Irish time
+      - name: Run on Sunday afternoon/evening, or early Monday if GitHub starts it late
         id: gate
         working-directory: .
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          H=$(TZ=Europe/Dublin date +%H)
-          if [ "$H" = "20" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+          H=$(TZ=Europe/Dublin date +%-H); D=$(TZ=Europe/Dublin date +%u)
+          if { [ "$D" = "7" ] && [ "$H" -ge 12 ]; } || { [ "$D" = "1" ] && [ "$H" -lt 6 ]; }; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'true'
       - uses: actions/setup-node@v4

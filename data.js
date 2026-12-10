@@ -2770,7 +2770,7 @@
         q: "Q14 — Identify the tooth shown in Row 3. Give its full name, number according to FDI charting, and approximate age of first eruption.",
         fields: ["Full name", "FDI number", "Age of first eruption"],
         answers: ["Mandibular first molar", "46 (lower right) or 36 (lower left)", "6–7 years"],
-        explanation: "The mandibular first molar is the first permanent tooth to erupt (‘6-year molar’). It has 2 roots (mesial & distal) and typically 5 cusps (3 buccal, 2 lingual). FDI: 46 (lower right) or 36 (lower left). Non-succedaneous — it does not replace a primary tooth." },
+        explanation: "The mandibular first molar is the first permanent tooth to erupt ('6-year molar'). It has 2 roots (mesial & distal) and typically 5 cusps (3 buccal, 2 lingual). FDI: 46 (lower right) or 36 (lower left). Non-succedaneous — it does not replace a primary tooth." },
     ],
   
 
@@ -16084,10 +16084,10 @@
       { q: "Which of these is the SI unit of temperature, one of the 7 base quantities of the SI?", options: ["Kelvin [K]", "Candela [cd]", "Mole [mol]", "Ampère [A]"], correct: 0, explanation: "The SI table lists temperature T with the unit Kelvin [K]. | B: Candela is the unit of luminous intensity. | C: Mole is the unit of amount of substance. | D: Ampère is the unit of electric current." },
       { q: "Which factor does the prefix giga (symbol G) stand for?", options: ["10 6", "10 9", "10 12", "10 15"], correct: 1, explanation: "In the prefix table giga is 10 9 . | A: 10 6 is mega, one row below giga. | C: 10 12 is tera, one row above giga. | D: 10 15 is peta." },
       { q: "How many significant figures does the number 0.00450 have?", options: ["2", "3", "5", "6"], correct: 1, explanation: "Leading zeros are not significant, but the trailing zero to the right of the decimal is: 4, 5 and 0 give 3. | A: Drops the trailing zero, which is significant after a decimal point. | C: Counts all five digits after the decimal point, including the leading zeros. | D: Counts every digit written, including all leading zeros." },
-      { q: "The notes say to state “5 kg” and never “5 kgs”. What reason is given for always using the singular?", options: ["A unit with an ‘s’ is only allowed for SI base units", "The ‘s’ changes the number of significant figures", "The ‘s’ can be confused with the unit ‘second’", "A unit with an ‘s’ can be confused with a prefix"], correct: 2, explanation: "The notes state that ‘s’ can be confused with ‘second’. | A: The notes give no such rule; the singular is used for all units. | B: Significant figures depend on the digits of the number, not on the unit. | D: The reason given is confusion with the second, not with a prefix." },
-      { q: "Using the prefixes kilo and milli, how many millimetres (mm) are there in 3.0 km?", options: ["3.0 × 10 −6 mm", "3.0 × 10 3 mm", "3.0 × 10 6 mm", "3.0 × 10 9 mm"], correct: 2, explanation: "3.0 km = 3.0 × 10 3 m, and 1 m = 10 3 mm, so 3.0 × 10 6 mm. | A: Divides instead of multiplying, so the powers of 10 go the wrong way. | B: Uses only the kilo step (gives metres) and forgets the milli step. | D: Uses 10 −6 (micro) for the ‘m’ instead of 10 −3 (milli)." },
+      { q: "The notes say to state “5 kg” and never “5 kgs”. What reason is given for always using the singular?", options: ["A unit with an 's' is only allowed for SI base units", "The 's' changes the number of significant figures", "The 's' can be confused with the unit 'second'", "A unit with an 's' can be confused with a prefix"], correct: 2, explanation: "The notes state that 's' can be confused with 'second'. | A: The notes give no such rule; the singular is used for all units. | B: Significant figures depend on the digits of the number, not on the unit. | D: The reason given is confusion with the second, not with a prefix." },
+      { q: "Using the prefixes kilo and milli, how many millimetres (mm) are there in 3.0 km?", options: ["3.0 × 10 −6 mm", "3.0 × 10 3 mm", "3.0 × 10 6 mm", "3.0 × 10 9 mm"], correct: 2, explanation: "3.0 km = 3.0 × 10 3 m, and 1 m = 10 3 mm, so 3.0 × 10 6 mm. | A: Divides instead of multiplying, so the powers of 10 go the wrong way. | B: Uses only the kilo step (gives metres) and forgets the milli step. | D: Uses 10 −6 (micro) for the 'm' instead of 10 −3 (milli)." },
       { q: "Which of these numbers has exactly 4 significant figures?", options: ["25.00", "0.0250", "2500", "2.5 × 10 4"], correct: 0, explanation: "Trailing zeros to the right of the decimal are significant, so 2, 5, 0, 0 all count. | B: The leading zeros are not significant, so this has 3. | C: Trailing zeros in a whole number with no decimal shown are not significant, so this has 2. | D: Only the digits of q count; the 10 and the exponent do not, so this has 2." },
-      { q: "A length is written as 6.020 × 10 5 m. How many significant figures does it have?", options: ["2", "3", "4", "6"], correct: 2, explanation: "Only the digits of q = 6.020 count, and the zero between and the trailing zero after the decimal are both significant: 4. | A: Counts only the non-zero digits 6 and 2. | B: Drops the trailing zero after the decimal, which is significant. | D: Counts the digits of 602 000 written out, or adds the ‘10’ and the exponent." },
+      { q: "A length is written as 6.020 × 10 5 m. How many significant figures does it have?", options: ["2", "3", "4", "6"], correct: 2, explanation: "Only the digits of q = 6.020 count, and the zero between and the trailing zero after the decimal are both significant: 4. | A: Counts only the non-zero digits 6 and 2. | B: Drops the trailing zero after the decimal, which is significant. | D: Counts the digits of 602 000 written out, or adds the '10' and the exponent." },
       { q: "Using the rules for powers, what is 10 4 ÷ (10 −3 × 10 2 )?", options: ["10 −1", "10 3", "10 5", "10 9"], correct: 2, explanation: "Bottom: 10 −3+2 = 10 −1 . Then 10 4−(−1) = 10 5 . | A: Loses the minus sign of 10 −3 : 4 − 3 − 2. | B: Adds the exponent of the bottom (−1) instead of subtracting it. | D: Adds the sizes of all three exponents: 4 + 3 + 2." },
       { q: "What is the area A of the rectangle shown?", options: ["8.5 cm 2", "15 cm 2", "17 cm 2", "150 cm 2"], correct: 1, explanation: "A = a × b = 2.5 cm × 6.0 cm = 15 cm 2 . | A: Adds the two sides instead of multiplying. | C: Works out the distance all the way round (2a + 2b), not the area. | D: Decimal point slip: uses 25 × 6.0." },
       { q: "The cylinder shown has volume V = (π r 2 ) × h . Which value of V is correctly rounded to the number of significant figures the data justify?", options: ["4.4 cm 3", "43.55 cm 3", "43.6 cm 3", "44 cm 3"], correct: 3, explanation: "π × (1.52 cm) 2 × 6.0 cm = 43.55… cm 3 ; h has only 2 significant figures, so the result is 44 cm 3 . | A: Right number of figures but a decimal point slip in the calculation. | B: Copies the calculator value; 4 figures is more than h justifies. | C: Keeps 3 figures, copying the figures of r and ignoring that h has only 2." },
@@ -17602,12 +17602,12 @@ PERFECT COMPETITION â€” Pricing and Output
 â€¢ Price is set by market supply and demand; individual firms are price takers (P = MR).
 â€¢ Profit-maximising output: produce where MR = MC (since P = MR, this means P = MC).
 â€¢ Short run: may earn supernormal profit if P > ATC, or losses if P < ATC.
-â€¢ Long run: free entry/exit drives price down to minimum ATC â†’ P = MC = minimum ATC.
+â€¢ Long run: free entry/exit drives price down to minimum ATC â†' P = MC = minimum ATC.
 â€¢ Result: BOTH allocative efficiency (P = MC â€” resources go to their highest-valued use) and productive efficiency (P = min ATC â€” output at lowest possible cost) are achieved.
 
 OLIGOPOLY â€” Pricing and Output
 â€¢ Firms are price setters but strategically interdependent.
-â€¢ Kinked demand curve model: rivals match price cuts (demand is inelastic below current price) but NOT price rises (demand becomes elastic above current price) â†’ price rigidity/stickiness.
+â€¢ Kinked demand curve model: rivals match price cuts (demand is inelastic below current price) but NOT price rises (demand becomes elastic above current price) â†' price rigidity/stickiness.
 â€¢ Profit-maximising output: MR = MC, but price is set above MC.
 â€¢ Collusion (cartel): firms may secretly agree to restrict output and raise price, behaving like a joint monopoly (illegal under competition law).
 â€¢ Result: neither fully allocatively nor productively efficient; some deadweight loss; better than monopoly if competition is fierce.
@@ -17615,7 +17615,7 @@ OLIGOPOLY â€” Pricing and Output
 MONOPOLY â€” Pricing and Output
 â€¢ The monopolist faces the entire downward-sloping market demand curve.
 â€¢ MR < P at every output level (must lower price on ALL units to sell one more).
-â€¢ Profit-maximising output: produce where MR = MC. Then set price from the demand curve â†’ P > MC.
+â€¢ Profit-maximising output: produce where MR = MC. Then set price from the demand curve â†' P > MC.
 â€¢ Earns supernormal profit in the long run due to barriers to entry.
 â€¢ Allocatively inefficient: P > MC â€” consumers pay more than the marginal cost of production; deadweight loss created.
 â€¢ Productively inefficient: output is below the minimum ATC point; production costs are not minimised.
@@ -17631,7 +17631,7 @@ Features relevant to the DOJ antitrust case:
 
 1. Market dominance: Google holds approximately 90% of global search market share â€” by any definition a monopolist in online search.
 
-2. Barriers to entry: Enormous and self-reinforcing: (i) Scale of data â€” Google's search index covers hundreds of billions of web pages; rivals cannot replicate this cost-effectively. (ii) Network effects â€” more users â†’ more search queries â†’ better algorithm training â†’ better results â†’ more users (a self-reinforcing monopoly barrier). (iii) Capital requirements â€” the infrastructure needed to run a global search engine creates a natural barrier.
+2. Barriers to entry: Enormous and self-reinforcing: (i) Scale of data â€” Google's search index covers hundreds of billions of web pages; rivals cannot replicate this cost-effectively. (ii) Network effects â€” more users â†' more search queries â†' better algorithm training â†' better results â†' more users (a self-reinforcing monopoly barrier). (iii) Capital requirements â€” the infrastructure needed to run a global search engine creates a natural barrier.
 
 3. Data as an essential facility: Google's proprietary data from billions of daily searches is an "essential input" that rivals cannot access â€” analogous to essential facilities doctrine. Without access, competitors (Bing, DuckDuckGo) cannot match search quality.
 
@@ -17664,8 +17664,8 @@ DIAGRAM (draw and label)
 â€¢ Equilibrium: intersection of S and D at price P* and quantity Q*.
 
 HOW EQUILIBRIUM IS REACHED
-At any price above P*: quantity supplied > quantity demanded â†’ surplus (excess supply). Competition between sellers drives the price downward toward P*.
-At any price below P*: quantity demanded > quantity supplied â†’ shortage (excess demand). Competition between buyers drives the price upward toward P*.
+At any price above P*: quantity supplied > quantity demanded â†' surplus (excess supply). Competition between sellers drives the price downward toward P*.
+At any price below P*: quantity demanded > quantity supplied â†' shortage (excess demand). Competition between buyers drives the price upward toward P*.
 Market equilibrium (P*, Q*) is the only price at which the market clears â€” no tendency to change.
 
 EFFECT OF A PRICE INCREASE ABOVE P*
@@ -17677,10 +17677,10 @@ EFFECT OF A PRICE INCREASE ABOVE P*
 (b) EFFECT OF A DECREASE IN GOVERNMENT TAXATION [20 marks]
 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-A decrease in taxation on agricultural crops lowers firms' cost of production. This is a change in a non-price supply determinant â†’ the SUPPLY CURVE SHIFTS.
+A decrease in taxation on agricultural crops lowers firms' cost of production. This is a change in a non-price supply determinant â†' the SUPPLY CURVE SHIFTS.
 
 SUPPLY SHIFTS RIGHTWARD (increases)
-â€¢ Lower tax â†’ lower marginal and average costs â†’ at every given price, farmers are willing and able to supply MORE.
+â€¢ Lower tax â†' lower marginal and average costs â†' at every given price, farmers are willing and able to supply MORE.
 â€¢ Supply curve shifts from Sâ‚ to Sâ‚‚ (rightward / downward).
 
 NEW EQUILIBRIUM
@@ -17690,7 +17690,7 @@ NEW EQUILIBRIUM
 (Show this on the diagram: Sâ‚ shifts right to Sâ‚‚, intersection with D moves to lower P, higher Q.)
 
 EFFECTS ON MARKET PARTICIPANTS
-Consumers benefit: Lower equilibrium price â†’ lower cost for households and food processors; consumer surplus increases.
+Consumers benefit: Lower equilibrium price â†' lower cost for households and food processors; consumer surplus increases.
 
 Producers â€” mixed effect: They sell more (Qâ‚‚ > Qâ‚) but at a lower price (Pâ‚‚ < Pâ‚). The net effect on total revenue depends on price elasticity of demand:
 â€¢ Inelastic demand (price change % > quantity change %): total revenue falls despite more output.
@@ -17711,10 +17711,10 @@ A price floor is a government-imposed MINIMUM price, set ABOVE the market equili
 
 EFFECT IN THE MARKET
 Draw on diagram: horizontal line at P_floor above P*.
-â€¢ At P_floor: quantity supplied (Qs) > quantity demanded (Qd) â†’ a SURPLUS of agricultural crops.
+â€¢ At P_floor: quantity supplied (Qs) > quantity demanded (Qd) â†' a SURPLUS of agricultural crops.
 â€¢ Farmers produce more (move up along S), consumers buy less (move up along D â€” higher price reduces Qd).
 â€¢ The surplus cannot be absorbed by the market â€” it must either be bought by the government (intervention purchasing), destroyed, or exported at a subsidised price.
-â€¢ Deadweight loss: mutually beneficial trades that would have occurred at prices between P* and P_floor no longer take place â†’ allocative inefficiency.
+â€¢ Deadweight loss: mutually beneficial trades that would have occurred at prices between P* and P_floor no longer take place â†' allocative inefficiency.
 â€¢ Productive efficiency: some farmers produce at above-minimum ATC only because the floor supports an artificially high price â€” not fully productively efficient.
 
 WHY MIGHT THE GOVERNMENT INTRODUCE A PRICE FLOOR?
@@ -17735,3 +17735,613 @@ The EU's CAP used intervention prices (a form of price floor) for decades, creat
 
 })();
 
+
+(function() {
+  if (typeof QUIZ_BANK === "undefined") return;
+  if (!QUIZ_BANK["EC2119"]) QUIZ_BANK["EC2119"] = {};
+
+  var cinemaTable = '<table style="border-collapse:collapse;width:100%;margin-bottom:10px;font-size:13px"><thead><tr style="background:#1d4ed8;color:#fff"><th style="padding:5px 8px;text-align:left">Cinema tickets</th><th style="padding:5px 8px;text-align:center">Midpoint x</th><th style="padding:5px 8px;text-align:center">Freq f</th></tr></thead><tbody><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">0–100</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">50</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">5</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">101–200</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">150</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">15</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">201–300</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">250</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">18</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">301–400</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">350</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">12</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">401–500</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">450</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">8</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">501–600</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">550</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">2</td></tr><tr style="font-weight:700;background:#f1f5f9"><td style="padding:4px 8px">Total</td><td style="padding:4px 8px;text-align:center">–</td><td style="padding:4px 8px;text-align:center">60</td></tr></tbody></table>';
+
+  QUIZ_BANK["EC2119"]["Cinema Tickets Sold"] = [
+    {
+      q: 'Cinema tickets sold across 60 cinemas in one night. Calculate the mean.',
+      imgHtml: cinemaTable,
+      options: ['263', '265', '260', '267'],
+      correct: 1,
+      explanation: 'Σfx = (50×5)+(150×15)+(250×18)+(350×12)+(450×8)+(550×2) = 250+2250+4500+4200+3600+1100 = 15,900. Mean = 15,900 ÷ 60 = 265.'
+    },
+    {
+      q: 'Cinema tickets sold across 60 cinemas in one night. Calculate the median.',
+      imgHtml: cinemaTable,
+      options: ['257', '265', '260', '255'],
+      correct: 0,
+      explanation: 'n/2 = 30. Cumulative frequencies: 5, 20, 38 → median class is 201–300. L=201, F=20, f=18, h=100. Median = 201 + ((30−20)/18) × 100 = 201 + 55.6 ≈ 257.'
+    },
+    {
+      q: 'Cinema tickets sold across 60 cinemas in one night. Calculate the mode.',
+      imgHtml: cinemaTable,
+      options: ['230', '234', '236', '232'],
+      correct: 1,
+      explanation: 'Modal class is 201–300 (highest frequency = 18). d1 = 18−15 = 3, d2 = 18−12 = 6. Mode = 201 + (3/(3+6)) × 100 = 201 + 33.3 ≈ 234.'
+    },
+    {
+      q: 'Cinema tickets sold across 60 cinemas in one night. Calculate the standard deviation.',
+      imgHtml: cinemaTable,
+      options: ['128', '120', '124', '126'],
+      correct: 3,
+      explanation: 'Σfx² = (5×50²)+(15×150²)+(18×250²)+(12×350²)+(8×450²)+(2×550²) = 5,170,000. Variance = (5,170,000 − 60×265²) ÷ 60 = 956,500 ÷ 60 ≈ 15,942. SD = √15,942 ≈ 126.'
+    },
+    {
+      q: "Cinema tickets sold across 60 cinemas in one night. Calculate Pearson's coefficient of skewness.",
+      imgHtml: cinemaTable,
+      options: ['0.20', '0.15', '0.10', '0.30'],
+      correct: 0,
+      explanation: 'Skewness = 3(mean − median) ÷ SD = 3(265 − 257) ÷ 126 = 24 ÷ 126 ≈ 0.19 ≈ 0.20. Positive skew (mean > median > mode).'
+    }
+  ];
+
+  var coffeeTable = '<table style="border-collapse:collapse;width:100%;margin-bottom:10px;font-size:13px"><thead><tr style="background:#1d4ed8;color:#fff"><th style="padding:5px 8px;text-align:left">Coffee sales</th><th style="padding:5px 8px;text-align:center">Midpoint x</th><th style="padding:5px 8px;text-align:center">Freq f</th></tr></thead><tbody><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">100–120</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">110</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">5</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">121–140</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">130</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">7</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">141–160</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">150</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">9</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">161–180</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">170</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">16</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">181–200</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">190</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">10</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">201–220</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">210</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">3</td></tr><tr style="font-weight:700;background:#f1f5f9"><td style="padding:4px 8px">Total</td><td style="padding:4px 8px;text-align:center">–</td><td style="padding:4px 8px;text-align:center">50</td></tr></tbody></table>';
+
+  QUIZ_BANK["EC2119"]["Coffee Sales"] = [
+    {
+      q: '50 cafés were surveyed regarding their sales of coffee in a given hour on Saturday. Calculate the mean.',
+      imgHtml: coffeeTable,
+      options: ['161', '148', '157', '167'],
+      correct: 0,
+      explanation: 'Σfx = (110×5)+(130×7)+(150×9)+(170×16)+(190×10)+(210×3) = 550+910+1350+2720+1900+630 = 8,060. Mean = 8,060 ÷ 50 = 161.2 ≈ 161.'
+    },
+    {
+      q: '50 cafés were surveyed regarding their sales of coffee in a given hour on Saturday. Calculate the median.',
+      imgHtml: coffeeTable,
+      options: ['180', '166', '157', '160'],
+      correct: 1,
+      explanation: 'n/2 = 25. Cumulative frequencies: 5, 12, 21, 37 → median class is 161–180. L=161, F=21, f=16, h=20. Median = 161 + ((25−21)/16) × 20 = 161 + 5 = 166.'
+    },
+    {
+      q: '50 cafés were surveyed regarding their sales of coffee in a given hour on Saturday. Calculate the mode.',
+      imgHtml: coffeeTable,
+      options: ['172', '156', '148', '195'],
+      correct: 0,
+      explanation: 'Modal class is 161–180 (highest frequency = 16). d1 = 16−9 = 7, d2 = 16−10 = 6. Mode = 161 + (7/13) × 20 = 161 + 10.8 ≈ 172.'
+    },
+    {
+      q: '50 cafés were surveyed regarding their sales of coffee in a given hour on Saturday. Calculate the standard deviation.',
+      imgHtml: coffeeTable,
+      options: ['26', '28', '20', '24'],
+      correct: 1,
+      explanation: 'Σfx² = (5×110²)+(7×130²)+(9×150²)+(16×170²)+(10×190²)+(3×210²) = 1,337,000. Sample variance = (1,337,000 − 50×161.2²) ÷ 49 = 37,728 ÷ 49 ≈ 770. SD = √770 ≈ 28.'
+    },
+    {
+      q: "50 cafés were surveyed regarding their sales of coffee in a given hour on Saturday. Calculate Pearson's coefficient of skewness.",
+      imgHtml: coffeeTable,
+      options: ['−0.52', '−0.62', '−0.67', '−0.47'],
+      correct: 0,
+      explanation: 'Skewness = 3(mean − median) ÷ SD = 3(161.2 − 166) ÷ 27.75 = −14.4 ÷ 27.75 ≈ −0.52. Negative skew (mean < median < mode).'
+    }
+  ];
+
+  var donationsTable = '<table style="border-collapse:collapse;width:100%;margin-bottom:10px;font-size:13px"><thead><tr style="background:#1d4ed8;color:#fff"><th style="padding:5px 8px;text-align:left">Donations (€)</th><th style="padding:5px 8px;text-align:center">Midpoint x</th><th style="padding:5px 8px;text-align:center">Freq f</th></tr></thead><tbody><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">0–50</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">25</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">15</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">51–100</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">75</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">17</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">101–150</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">125</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">27</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">151–200</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">175</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">14</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">201–250</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">225</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">17</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">251–300</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">275</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">10</td></tr><tr style="font-weight:700;background:#f1f5f9"><td style="padding:4px 8px">Total</td><td style="padding:4px 8px;text-align:center">–</td><td style="padding:4px 8px;text-align:center">100</td></tr></tbody></table>';
+
+  QUIZ_BANK["EC2119"]["Donations to Charity"] = [
+    {
+      q: '100 individuals were asked about their donations to charity in one year. Calculate the mean amount donated, to the nearest euro.',
+      imgHtml: donationsTable,
+      options: ['138', '141', '157', '148'],
+      correct: 1,
+      explanation: 'Σfx = (25×15)+(75×17)+(125×27)+(175×14)+(225×17)+(275×10) = 375+1275+3375+2450+3825+2750 = 14,050. Mean = 14,050 ÷ 100 = 140.5 ≈ 141.'
+    },
+    {
+      q: '100 individuals were asked about their donations to charity in one year. Calculate the median amount donated, to the nearest euro.',
+      imgHtml: donationsTable,
+      options: ['134', '140', '157', '138'],
+      correct: 0,
+      explanation: 'n/2 = 50. Cumulative frequencies: 15, 32, 59 → median class is 101–150. L=101, F=32, f=27, h=50. Median = 101 + ((50−32)/27) × 50 = 101 + 33.3 ≈ 134.'
+    },
+    {
+      q: '100 individuals were asked about their donations to charity in one year. Calculate the modal amount donated, to the nearest euro.',
+      imgHtml: donationsTable,
+      options: ['123', '134', '120', '141'],
+      correct: 0,
+      explanation: 'Modal class is 101–150 (highest frequency = 27). d1 = 27−17 = 10, d2 = 27−14 = 13. Mode = 101 + (10/23) × 50 = 101 + 21.7 ≈ 123.'
+    },
+    {
+      q: '100 individuals were asked about their donations to charity in one year. Calculate the standard deviation, to the nearest euro.',
+      imgHtml: donationsTable,
+      options: ['85', '75', '78', '70'],
+      correct: 2,
+      explanation: 'Σfx² = (15×25²)+(17×75²)+(27×125²)+(14×175²)+(17×225²)+(10×275²) = 2,572,500. Sample variance = (2,572,500 − 100×140.5²) ÷ 99 ≈ 6,044. SD = √6,044 ≈ 78.'
+    },
+    {
+      q: "100 individuals were asked about their donations to charity in one year. Calculate Pearson's coefficient of skewness.",
+      imgHtml: donationsTable,
+      options: ['−0.24', '−0.34', '0.24', '0.34'],
+      correct: 2,
+      explanation: 'Skewness = 3(mean − median) ÷ SD = 3(140.5 − 134) ÷ 78 = 19.5 ÷ 78 ≈ 0.25 ≈ 0.24. Positive skew (mean > median > mode).'
+    }
+  ];
+
+  var olderHealthTable = '<table style="border-collapse:collapse;width:100%;margin-bottom:10px;font-size:13px"><thead><tr style="background:#1d4ed8;color:#fff"><th style="padding:5px 8px;text-align:left">Health status</th><th style="padding:5px 8px;text-align:center">Midpt x</th><th style="padding:5px 8px;text-align:center">Freq f</th><th style="padding:5px 8px;text-align:center">fx</th></tr></thead><tbody><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">0–20</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">10</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">18</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">180</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">21–40</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">30</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">49</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">1,470</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">41–60</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">50</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">22</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">1,100</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">61–80</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">70</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">17</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">1,190</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">81–100</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">90</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">14</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">1,260</td></tr><tr style="font-weight:700;background:#f1f5f9"><td style="padding:4px 8px">Total</td><td style="padding:4px 8px;text-align:center">–</td><td style="padding:4px 8px;text-align:center">120</td><td style="padding:4px 8px;text-align:center">5,200</td></tr></tbody></table>';
+
+  QUIZ_BANK["EC2119"]["Health Status of Older People"] = [
+    {
+      q: 'Individuals around 75 years of age were asked about their health status (scale 0–100, higher = better health). Calculate the mean.',
+      imgHtml: olderHealthTable,
+      options: ['41', '43', '47', '45'],
+      correct: 1,
+      explanation: 'Σfx = 5,200 (shown in table). Mean = 5,200 ÷ 120 = 43.33 ≈ 43.'
+    },
+    {
+      q: 'Individuals around 75 years of age were asked about their health status (scale 0–100, higher = better health). Calculate the median.',
+      imgHtml: olderHealthTable,
+      options: ['34', '42', '38', '40'],
+      correct: 2,
+      explanation: 'n/2 = 60. Cumulative frequencies: 18, 67 → median class is 21–40. L=21, F=18, f=49, h=20. Median = 21 + ((60−18)/49) × 20 = 21 + 17.1 = 38.1 ≈ 38.'
+    },
+    {
+      q: 'Individuals around 75 years of age were asked about their health status (scale 0–100, higher = better health). Calculate the mode.',
+      imgHtml: olderHealthTable,
+      options: ['28', '30', '32', '34'],
+      correct: 2,
+      explanation: 'Modal class is 21–40 (highest frequency = 49). d1 = 49−18 = 31, d2 = 49−22 = 27, h = 20. Mode = 21 + (31/(31+27)) × 20 = 21 + (31/58) × 20 = 21 + 10.7 ≈ 32.'
+    },
+    {
+      q: 'Individuals around 75 years of age were asked about their health status (scale 0–100, higher = better health). Calculate the standard deviation.',
+      imgHtml: olderHealthTable,
+      options: ['21', '25', '27', '23'],
+      correct: 1,
+      explanation: 'Σfx² = (18×10²)+(49×30²)+(22×50²)+(17×70²)+(14×90²) = 1,800+44,100+55,000+83,300+113,400 = 297,600. Variance = (297,600 − 120×43.33²) ÷ 120 ≈ 602. SD = √602 ≈ 24.5 ≈ 25.'
+    },
+    {
+      q: "Individuals around 75 years of age were asked about their health status (scale 0–100, higher = better health). Calculate Pearson's coefficient of skewness.",
+      imgHtml: olderHealthTable,
+      options: ['0.61', '0.63', '0.65', '0.59'],
+      correct: 1,
+      explanation: 'Skewness = 3(mean − median) ÷ SD = 3(43.33 − 36) ÷ 24.5 = 22 ÷ 24.5 ≈ 0.63 (B). Positive skew — most older people report lower health scores.'
+    }
+  ];
+
+  var youngerHealthTable = '<table style="border-collapse:collapse;width:100%;margin-bottom:10px;font-size:13px"><thead><tr style="background:#1d4ed8;color:#fff"><th style="padding:5px 8px;text-align:left">Health status</th><th style="padding:5px 8px;text-align:center">Midpoint x</th><th style="padding:5px 8px;text-align:center">Freq f</th></tr></thead><tbody><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">0–20</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">10</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">6</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">21–40</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">30</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">8</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">41–60</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">50</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">22</td></tr><tr style="background:#f8fafc"><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">61–80</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">70</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">48</td></tr><tr><td style="padding:4px 8px;border-bottom:1px solid #e2e8f0">81–100</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">90</td><td style="padding:4px 8px;text-align:center;border-bottom:1px solid #e2e8f0">36</td></tr><tr style="font-weight:700;background:#f1f5f9"><td style="padding:4px 8px">Total</td><td style="padding:4px 8px;text-align:center">–</td><td style="padding:4px 8px;text-align:center">120</td></tr></tbody></table>';
+
+  QUIZ_BANK["EC2119"]["Health Status of Younger People"] = [
+    {
+      q: 'Young people aged approximately 20 were asked to rate their health (scale 0–100, higher = better health). Calculate the mean health status.',
+      imgHtml: youngerHealthTable,
+      options: ['73', '71', '67', '69'],
+      correct: 2,
+      explanation: 'Σfx = (10×6)+(30×8)+(50×22)+(70×48)+(90×36) = 60+240+1100+3360+3240 = 8,000. Mean = 8,000 ÷ 120 = 66.67 ≈ 67.'
+    },
+    {
+      q: 'Young people aged approximately 20 were asked to rate their health (scale 0–100, higher = better health). Calculate the median health status.',
+      imgHtml: youngerHealthTable,
+      options: ['71', '69', '75', '73'],
+      correct: 0,
+      explanation: 'n/2 = 60. Cumulative frequencies: 6, 14, 36, 84 → median class is 61–80. L=61, F=36, f=48, h=20. Median = 61 + ((60−36)/48) × 20 = 61 + 10 = 71.'
+    },
+    {
+      q: 'Young people aged approximately 20 were asked to rate their health (scale 0–100, higher = better health). Calculate the mode health status.',
+      imgHtml: youngerHealthTable,
+      options: ['73', '71', '77', '75'],
+      correct: 3,
+      explanation: 'Modal class is 61–80 (highest frequency = 48). d1 = 48−22 = 26, d2 = 48−36 = 12. Mode = 61 + (26/38) × 20 = 61 + 13.7 ≈ 75.'
+    },
+    {
+      q: 'Young people aged approximately 20 were asked to rate their health (scale 0–100, higher = better health). Calculate the standard deviation.',
+      imgHtml: youngerHealthTable,
+      options: ['22', '20', '26', '24'],
+      correct: 0,
+      explanation: 'Σfx² = (6×10²)+(8×30²)+(22×50²)+(48×70²)+(36×90²) = 600+7200+55000+235200+291600 = 589,600. Population variance = (589,600 − 120×66.67²) ÷ 120 ≈ 468. SD = √468 ≈ 21.6 ≈ 22.'
+    },
+    {
+      q: "Young people aged approximately 20 were asked to rate their health (scale 0–100, higher = better health). Calculate Pearson's coefficient of skewness.",
+      imgHtml: youngerHealthTable,
+      options: ['−0.70', '−0.50', '−0.60', '−0.80'],
+      correct: 2,
+      explanation: 'Skewness = 3(mean − median) ÷ SD = 3(66.67 − 71) ÷ 21.6 = −12.99 ÷ 21.6 ≈ −0.60. Negative skew — most young people rate their health highly.'
+    }
+  ];
+
+  QUIZ_BANK["EC2119"]["Primary Data Collection"] = [
+    {
+      q: 'A survey records a person\'s smoking status as either "yes" or "no". This survey is recording what kind of data?',
+      options: ['Categorical/quantitative', 'Categorical/qualitative', 'Numerical/quantitative', 'Numerical/qualitative'],
+      correct: 1,
+      explanation: 'Yes/No responses are categorical (they fall into named categories, not measured numbers) and qualitative (they describe a quality, not a quantity). Quantitative data involves measured or counted numbers.'
+    },
+    {
+      q: 'In a study of the effectiveness of a drug designed to reduce blood pressure, each participant has their blood pressure recorded in millimetres of mercury before and after taking the drug. Of what type are the data in this study?',
+      options: ['Numerical/qualitative', 'Numerical/quantitative', 'Categorical/qualitative', 'Categorical/quantitative'],
+      correct: 1,
+      explanation: 'Blood pressure in mmHg is a measured number — numerical and quantitative. Qualitative data describes qualities, not measurements. Categorical data places items into groups; blood pressure is a continuous measurement.'
+    },
+    {
+      q: "An assessment method that measures students' results as being poor, good, very good or excellent is an example of which one of the following?",
+      options: ['Interval level measurement', 'Nominal level measurement', 'Ratio level measurement', 'Ordinal level measurement'],
+      correct: 3,
+      explanation: 'The results can be ranked (poor < good < very good < excellent) but the gaps between categories are not measurable — this is ordinal measurement. Nominal = named categories with no order. Interval = ordered with equal gaps but no true zero. Ratio = ordered, equal gaps, true zero.'
+    },
+    {
+      q: 'The interval scale of measurement:',
+      options: ['Is usually based on counting.', 'Has a meaningful zero point.', 'Usually involves ranking.', 'Can assume negative values.'],
+      correct: 3,
+      explanation: 'The interval scale has no true/meaningful zero, so it can go below zero (e.g. temperature in °C = −10°C is valid). Counting is associated with ratio/discrete data. A meaningful zero is a feature of the ratio scale. Ranking is ordinal.'
+    },
+    {
+      q: 'In questionnaire design, the order of the questions is important. Which of the following could apply?',
+      options: ['All of the answers are relevant.', 'Go from general to particular.', 'Start with closed-format questions.', 'Go from easy to difficult.'],
+      correct: 0,
+      explanation: 'All three principles (B, C, D) are valid guidelines: go from general to particular, start with closed/easy questions to build rapport, and progress from easy to difficult. All of the answers are relevant.'
+    },
+    {
+      q: 'Why was the 2001 Irish Census postponed until 2002?',
+      options: ['COVID-19', 'Foot and Mouth Disease', 'Swine Flu', 'Y2K Bug'],
+      correct: 1,
+      explanation: 'The 2001 Irish Census was postponed to April 2002 due to the Foot and Mouth Disease outbreak, which restricted movement of people and animals across Ireland, making door-to-door enumeration impractical.'
+    },
+    {
+      q: 'Determining the sample interval (k), randomly selecting a number between 1 and k, and including each k-th element are the steps for which form of sampling?',
+      options: ['Simple random sampling', 'Systematic sampling', 'Cluster sampling', 'Stratified random sampling'],
+      correct: 1,
+      explanation: 'This describes systematic sampling: divide population size by sample size to get k, randomly pick a start from 1 to k, then select every k-th member. It is simpler to implement than simple random sampling once the sampling frame is listed.'
+    },
+    {
+      q: 'Interviewing all members of a given population is called:',
+      options: ['A Gallup poll', 'A Nielsen audit', 'A census', 'A sample'],
+      correct: 2,
+      explanation: 'A census collects data from every member of the population. A sample collects data from a subset. Gallup and Nielsen are specific research organisations known for polling and audience measurement.'
+    },
+    {
+      q: 'Advantages of self-administered questionnaires include:',
+      options: ['Preserve confidentiality.', 'Can be completed at the respondent\'s convenience.', 'All of the answers are correct.', 'Cheap and easy to administer.'],
+      correct: 2,
+      explanation: 'Self-administered questionnaires preserve confidentiality (A), allow flexible timing (B), and are cost-effective (D). Since A, B and D are all advantages, "All of the answers are correct" is the best answer.'
+    },
+    {
+      q: 'Which of the following is a disadvantage of using self-reported questionnaires as a way of gathering information?',
+      options: ['The respondent can easily understand the full context of the situation.', 'All of the answers are relevant.', 'You cannot tell how much thought a respondent has put in.', 'There is no way to tell how truthful a respondent is being.'],
+      correct: 3,
+      explanation: 'A key limitation of self-reported questionnaires is that there is no way to verify respondents\' honesty. Option A actually describes an advantage (or is not necessarily true). The best-identified single disadvantage here is D.'
+    },
+    {
+      q: 'New employees in an organisation are given a medical examination in which three recorded variables are age in years, weight, and eye colour. How would these variables be classified, respectively?',
+      options: ['Discrete, continuous, discrete', 'Qualitative, discrete, discrete', 'Quantitative, discrete, discrete', 'Discrete, continuous, qualitative'],
+      correct: 3,
+      explanation: 'Age in years is discrete (whole numbers counted). Weight is continuous (can take any value on a scale). Eye colour is qualitative/categorical (a named category, not a number). So: discrete, continuous, qualitative.'
+    }
+  ];
+
+  QUIZ_BANK["EC2119"]["Sample Questions"] = [
+    {
+      q: 'Which of the following is a disadvantage of using self-reported questionnaires as a way of gathering information?',
+      options: ['All of the answers are correct.', 'There is no way to tell how truthful a respondent is being.', 'There is no way of telling how much thought a respondent has put in.', 'The respondent may be forgetful or not thinking within the full context of the situation.'],
+      correct: 3,
+      explanation: 'While B and C are also valid disadvantages, D is the most comprehensive specific answer: the respondent may be forgetful or not fully contextualising the question, introducing inaccuracy. This is distinct from (and adds to) mere dishonesty.'
+    },
+    {
+      q: 'A question was asked in the Irish Census 2011 relating to cars or vans. Is the data:',
+      options: ['Quantitative, discrete', 'Qualitative, continuous', 'Quantitative, continuous', 'Qualitative, discrete'],
+      correct: 0,
+      explanation: 'The number of cars or vans is a counted whole number — quantitative (a measured number) and discrete (only whole numbers: 0, 1, 2, 3…). You cannot have 2.5 cars.'
+    },
+    {
+      q: 'A simple random sample (SRS) of size n is best defined as:',
+      options: ['A sample selected in such a way that every possible sample of size n has the same chance of being selected.', 'A sample selected in such a way that every possible sample of size n will be selected.', 'A sample selected in such a way that every possible sample of size n has a randomly assigned chance of being selected.', 'A sample selected in such a way that every possible sample of size n has some chance of being selected.'],
+      correct: 0,
+      explanation: 'The defining feature of an SRS is equal probability: every possible combination of n units has the same probability of being selected. Option B is impossible. Options C and D are weaker — other sampling methods also give "some" or "randomly assigned" chances.'
+    },
+    {
+      q: 'In a frequency distribution with a skewness value of 2.33, the largest measure of central tendency is:',
+      options: ['The mean', 'The median', 'The mode', 'Not enough information given'],
+      correct: 0,
+      explanation: 'A skewness of 2.33 is strongly positive. In a positively skewed distribution, the tail extends to the right: Mode < Median < Mean. The mean is pulled highest by the extreme high values in the right tail.'
+    },
+    {
+      q: 'In a negatively skewed distribution, the order of the mean, median and mode is:',
+      options: ['Mean < Median < Mode', 'Mean < Median > Mode', 'Mean > Median > Mode', 'Mean > Median < Mode'],
+      correct: 0,
+      explanation: 'In a negatively (left) skewed distribution, the tail extends to the left, pulling the mean down: Mean < Median < Mode. The mode is at the peak, the median is in the middle, and the mean is dragged lowest by extreme low values.'
+    },
+    {
+      q: 'The extent to which values are dispersed around a central observation is considered as:',
+      options: ['Variation', 'Trailing', 'Extension', 'Centralised valuation'],
+      correct: 0,
+      explanation: 'Variation (or dispersion) measures how spread out data values are around a central value. Standard deviation and variance are measures of variation. The other terms are not standard statistical concepts.'
+    },
+    {
+      q: 'According to the empirical rule, what percentage of data should lie within one standard deviation of the mean?',
+      options: ['68%', '75%', '95%', '90%'],
+      correct: 0,
+      explanation: 'The empirical rule (68–95–99.7 rule) for a normal distribution: approximately 68% of data falls within ±1 SD, 95% within ±2 SD, and 99.7% within ±3 SD of the mean.'
+    },
+    {
+      q: 'In comparing two different samples of 100 observations:\n\nSample A: Mean = 10, SD = 10\nSample B: Mean = 10, SD = 50\n\nThe two samples are:',
+      options: ["Centred at 10, but Sample A's data is more concentrated near the mean.", 'Exactly the same.', "Centred at 10, but Sample B's data is more concentrated near the mean.", 'Positively skewed.'],
+      correct: 0,
+      explanation: 'Both samples have the same mean (10), so they are both centred at 10. However, Sample A has a much smaller standard deviation (10 vs. 50), meaning its data is more tightly concentrated around the mean. A larger SD = more spread.'
+    },
+    {
+      q: 'Which one of the following statements about the Gini coefficient is true?',
+      options: ['The Gini coefficient equals 1 when total inequality exists in a distribution.', 'The Gini coefficient cannot be derived directly from the Lorenz curve.', 'The Gini coefficient is influenced by the size of a population.', 'The further away from the diagonal the Lorenz curve lies, the less inequality there is in the distribution of income.'],
+      correct: 0,
+      explanation: 'The Gini coefficient = 1 represents perfect inequality (one person owns everything); Gini = 0 means perfect equality. It IS derived from the Lorenz curve (area between curve and diagonal of equality). It is NOT affected by population size. The further the Lorenz curve from the diagonal, the MORE inequality.'
+    },
+    {
+      q: 'Takeaway coffee sales last Saturday between 10 am and 10:30 am across 50 coffee shops were gathered, with a mean of 161.2 cups. Calculate the standard deviation of coffee sales, to the nearest integer.',
+      imgHtml: coffeeTable,
+      options: ['28', '32', '41', '25'],
+      correct: 0,
+      explanation: 'Σfx² = 1,337,000 (same Coffee Sales data). Sample variance = (1,337,000 − 50×161.2²) ÷ 49 = 37,728 ÷ 49 ≈ 770. SD = √770 ≈ 27.75 ≈ 28.'
+    }
+  ];
+
+})();
+
+
+(function() {
+  if (typeof QUIZ_BANK === 'undefined') return;
+  if (!QUIZ_BANK['EC2119']) QUIZ_BANK['EC2119'] = {};
+
+  /* ── Chapter 1 – Research Planning and Data Collection ── */
+  QUIZ_BANK['EC2119']['Section B – Research Planning'] = [
+    {
+      type: 'written',
+      q: 'Explain the key stages involved in planning a research study. Why is it important to consider the research question, data requirements and feasibility before collecting data?',
+      marksLabel: 'Section B',
+      scheme: '<strong>Key stages:</strong><br>• Research question – establish what the researcher wishes to investigate.<br>• Data requirements – identify what information is necessary to answer the research question.<br>• Feasibility – consider time, costs, resources and accessibility of data.<br>• Data collection – decide whether primary or secondary data is required.<br>• Sampling – select an appropriate and representative sample.<br>• Data analysis – choose suitable statistical methods.<br>• Presentation – present findings using appropriate graphs, tables and statistics.<br><br><strong>Why plan beforehand:</strong><br>Planning saves time, reduces unnecessary costs and ensures the information collected is relevant to the research question. It also improves the quality and reliability of the research.'
+    },
+    {
+      type: 'written',
+      q: 'Distinguish between primary and secondary data. Discuss the advantages and disadvantages of each, using examples to illustrate your answer.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Primary data</strong> – first-hand information collected directly by a researcher. Examples: surveys, interviews, questionnaires.<br><em>Advantages:</em> specific to the research question; greater control; can be up to date.<br><em>Disadvantages:</em> expensive; time-consuming; potential response and selection bias.<br><br><strong>Secondary data</strong> – information already collected by another individual or organisation. Examples: Eurostat, CSO, census data.<br><em>Advantages:</em> cheaper and quicker; access to large datasets; allows comparisons across countries and over time.<br><em>Disadvantages:</em> may be outdated or incomplete; less control; may not suit the research question.'
+    },
+    {
+      type: 'written',
+      q: 'A researcher wishes to investigate the spending habits of university students. Explain how the researcher might design and carry out the study, identifying the main decisions that would need to be made.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Key decisions and steps:</strong><br>• Establish a clear research question about student spending.<br>• Identify data required: income, accommodation, food, transport, entertainment.<br>• Consider feasibility – time, costs and resources.<br>• Collect primary data through surveys or online questionnaires.<br>• Select a representative sample of university students.<br>• Use clear, unbiased questions.<br>• Ensure confidentiality and informed consent.<br>• Analyse data using the mean, median and standard deviation.<br>• Present findings using graphs and tables.<br><br>These decisions help ensure findings are relevant, reliable and representative of the student population.'
+    },
+    {
+      type: 'written',
+      q: 'Explain the difference between quantitative and qualitative data. Discuss the circumstances in which each might be useful in economic research.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Quantitative data</strong> – numerical information that can be counted or measured. Examples: income, expenditure, age, unemployment rates.<br><em>Useful for:</em> measuring numerical differences; identifying trends; comparing groups; calculating descriptive statistics.<br><br><strong>Qualitative data</strong> – non-numerical information relating to attitudes, opinions and experiences.<br><em>Useful for:</em> understanding motivations; investigating experiences; explaining reasons behind economic decisions.<br><br><em>Example:</em> quantitative data can identify how much students spend on accommodation; qualitative data can explain why students are dissatisfied with accommodation costs. Combining both provides a more comprehensive understanding.'
+    },
+    {
+      type: 'written',
+      q: 'Discuss the main advantages and limitations of using existing datasets, such as those published by Eurostat or the Central Statistics Office (CSO), to investigate economic and social issues.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Existing datasets are secondary data.</strong><br><br><em>Advantages:</em><br>• Cost-effective and time-saving.<br>• Access to large datasets.<br>• Generally reliable official sources.<br>• Allows comparisons between countries.<br>• Allows researchers to identify trends over time.<br><br><em>Limitations:</em><br>• Information may be outdated.<br>• Missing observations may exist.<br>• Data may not suit the specific research question.<br>• Limited control over data collection.<br>• Differences in definitions and collection methods may affect comparability.<br><br>Researchers should examine the quality, definitions and source of data before drawing conclusions. Relationships observed do not necessarily establish causation.'
+    }
+  ];
+
+  /* ── Chapter 2 – Sampling Methods and Research Errors ── */
+  QUIZ_BANK['EC2119']['Section B – Sampling Methods'] = [
+    {
+      type: 'written',
+      q: 'Explain why researchers frequently use samples rather than surveying an entire population. Discuss the factors that should be considered when selecting a sample.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Why use samples:</strong><br>Surveying an entire population can be expensive, time-consuming and impractical. A sample is a subset of the population used to draw conclusions about the wider group.<br><br><strong>Factors to consider:</strong><br>• Sample size.<br>• Sampling method.<br>• Characteristics of the population.<br>• Representativeness.<br>• Available time and resources.<br>• Potential selection bias.<br>• Access to participants.<br><br>A representative sample should accurately reflect the characteristics of the population and allow researchers to generalise findings.'
+    },
+    {
+      type: 'written',
+      q: 'Distinguish between probability and non-probability sampling methods. Explain how the choice of sampling method can affect the reliability and representativeness of research findings.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Probability sampling</strong> – every member of the population has a known, non-zero chance of selection.<br><em>Examples:</em> simple random sampling; systematic sampling; stratified random sampling; cluster sampling.<br>Reduces selection bias; provides a stronger basis for drawing conclusions about the population.<br><br><strong>Non-probability sampling</strong> – probability of selection is unknown.<br><em>Examples:</em> convenience sampling; quota sampling; purposive sampling.<br>Generally cheaper and easier to conduct. However, it may produce an unrepresentative sample and reduce the ability to generalise findings.'
+    },
+    {
+      type: 'written',
+      q: 'A researcher is conducting a survey of UCC students. What types of error could arise during the study, and what steps could be taken to reduce them?',
+      marksLabel: 'Section B',
+      scheme: '<strong>Types of error:</strong><br>• Sampling error – natural differences between the sample and population.<br>• Selection bias – certain groups are more likely to be included.<br>• Non-response bias – students who respond differ from those who do not.<br>• Response bias – students provide inaccurate or dishonest answers.<br>• Measurement error – questions are poorly worded or misunderstood.<br>• Data processing error – mistakes when recording or analysing data.<br><br><strong>Steps to reduce errors:</strong><br>• Select an appropriate probability sample.<br>• Use a sufficiently large sample.<br>• Include students from different courses and years.<br>• Design clear and unbiased questions.<br>• Conduct a pilot survey.<br>• Ensure confidentiality.<br>• Check data for errors.'
+    },
+    {
+      type: 'written',
+      q: 'Explain the difference between sampling error and non-sampling error. Using examples, discuss why increasing the sample size does not necessarily eliminate errors in survey research.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Sampling error</strong> – occurs because a sample rather than the entire population is surveyed. The characteristics of the sample may differ naturally from those of the population. Increasing the size of a well-designed probability sample generally reduces sampling error.<br><br><strong>Non-sampling error</strong> – errors arising from the collection, measurement or processing of data.<br><em>Examples:</em> poorly worded questions; non-response bias; dishonest responses; selection bias; data entry errors.<br><br>Increasing sample size does not eliminate non-sampling errors. For example, distributing a misleading questionnaire to 10,000 students may still produce biased results. The quality of the data collection process is therefore important regardless of sample size.'
+    }
+  ];
+
+  /* ── Chapter 3 – Questionnaire Design ── */
+  QUIZ_BANK['EC2119']['Section B – Questionnaire Design'] = [
+    {
+      type: 'written',
+      q: 'Discuss the importance of questionnaire design in survey research. What problems can arise from poorly worded questions, and how might these affect the quality of the data collected?',
+      marksLabel: 'Section B',
+      scheme: '<strong>Importance:</strong> questionnaire design directly influences the reliability and validity of information collected.<br><br><strong>Common problems:</strong><br>• Leading questions – encourage a particular response.<br>• Ambiguous questions – have unclear meanings.<br>• Double-barrelled questions – ask two questions at once.<br>• Complicated language – causes misunderstanding.<br>• Sensitive questions – may discourage honest responses.<br>• Poor question order – may influence later answers.<br><br><strong>A well-designed questionnaire should:</strong><br>• Use clear, concise and unbiased language.<br>• Move from general to specific, and easy to difficult questions.<br>• Provide suitable response options.<br>• Be tested using a pilot survey.<br><br>Poor design can produce inaccurate, incomplete or biased data, reducing the reliability of findings.'
+    },
+    {
+      type: 'written',
+      q: 'A researcher uses an online questionnaire to investigate students\' experiences of part-time employment. Discuss the potential advantages and limitations of this approach.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Advantages of online questionnaires:</strong><br>• Cheap and easy to distribute.<br>• Saves time.<br>• Can reach large numbers of respondents.<br>• Can be completed at the respondent\'s convenience.<br>• May provide anonymity and confidentiality.<br>• Data can be processed easily.<br><br><strong>Limitations:</strong><br>• Low response rates.<br>• Potential selection and non-response bias.<br>• Respondents may misunderstand questions.<br>• Researchers cannot always clarify questions.<br>• Respondents may provide dishonest answers.<br>• Researchers cannot determine how much thought respondents have given to their answers.<br><br>Online questionnaires are convenient and cost-effective, but design and sampling method must be carefully considered.'
+    }
+  ];
+
+  /* ── Chapter 4 – Types of Data and Levels of Measurement ── */
+  QUIZ_BANK['EC2119']['Section B – Data and Measurement'] = [
+    {
+      type: 'written',
+      q: 'Explain the difference between discrete and continuous data. Provide examples of each and discuss why this distinction is important when collecting, presenting and analysing data.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Discrete data</strong> – separate, countable numerical values.<br><em>Examples:</em> number of children; number of cars owned; number of employees.<br><br><strong>Continuous data</strong> – measurable values that can take any value within a range.<br><em>Examples:</em> height; weight; time.<br><br><strong>Why the distinction matters:</strong><br>It influences how data is collected, grouped, presented and analysed. Discrete data can be presented using frequency tables and bar charts; grouped continuous data is commonly presented using histograms. Identifying the type of data helps researchers select appropriate statistical methods and graphical representations.'
+    },
+    {
+      type: 'written',
+      q: 'Distinguish between nominal, ordinal, interval and ratio levels of measurement. Provide an example of each and explain why the distinction is important when analysing data.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Levels of measurement (NOIR):</strong><br>• <strong>Nominal</strong> – categories with no meaningful order. Examples: nationality, eye colour.<br>• <strong>Ordinal</strong> – categories with a meaningful ranking but unequal intervals. Examples: satisfaction ratings, educational rankings.<br>• <strong>Interval</strong> – equal intervals but no true zero. Example: temperature in Celsius.<br>• <strong>Ratio</strong> – equal intervals and a meaningful zero point. Examples: weight, age, expenditure.<br><br><strong>Why it matters:</strong> the level of measurement determines which descriptive statistics and graphs are appropriate. For example, the mode suits nominal data; the mean and standard deviation suit interval and ratio data. Using inappropriate methods produces misleading conclusions.'
+    },
+    {
+      type: 'written',
+      q: 'Explain the difference between nominal and ordinal data. Using examples, discuss how the level of measurement influences the way in which data can be summarised and presented.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Nominal data</strong> – categories that cannot be meaningfully ranked.<br><em>Examples:</em> nationality, eye colour, gender.<br>Can be summarised using frequencies, percentages and the mode. Presented using bar charts and pie charts.<br><br><strong>Ordinal data</strong> – categories that can be meaningfully ranked, but differences between categories are not necessarily equal.<br><em>Examples:</em> poor/good/very good/excellent; satisfaction ratings; educational rankings.<br>Can be summarised using frequencies, percentages, the median and mode.<br><br>Identifying the level of measurement prevents researchers from using inappropriate statistical methods.'
+    },
+    {
+      type: 'written',
+      q: 'Distinguish between interval and ratio data. Explain the importance of a true zero point and discuss how this affects the interpretation of numerical data.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Interval data</strong> – equal differences between values but no meaningful zero point.<br><em>Example:</em> temperature in Celsius can be negative; 0°C does not mean temperature is absent.<br><br><strong>Ratio data</strong> – equal intervals and a meaningful zero point representing the absence of the quantity.<br><em>Examples:</em> weight, age, distance, expenditure.<br><br><strong>Why it matters:</strong> ratio data allows meaningful comparisons such as "100 kg is twice as heavy as 50 kg." However, 20°C cannot meaningfully be described as twice as hot as 10°C. Both levels can generally be analysed using the mean and standard deviation.'
+    },
+    {
+      type: 'written',
+      q: 'A researcher collects information on students\' gender, level of satisfaction with their course, age and annual income. Identify the level of measurement associated with each variable and explain your reasoning.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Gender</strong> → Nominal. Categories without a natural ranking.<br><strong>Course satisfaction</strong> → Ordinal. Categories can be ranked, but intervals are not necessarily equal.<br><strong>Age</strong> → Ratio. Equal intervals and a meaningful zero point (zero years).<br><strong>Annual income</strong> → Ratio. Zero represents no income and ratios are meaningful.<br><br>Identifying the correct level of measurement helps researchers choose appropriate descriptive statistics and presentation methods.'
+    },
+    {
+      type: 'written',
+      q: 'Discuss why identifying the level of measurement is an important step in data analysis. Explain how the distinction between nominal, ordinal, interval and ratio data influences the choice of appropriate descriptive statistics.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Level of measurement determines which statistics are meaningful:</strong><br>• Nominal → frequencies, percentages and mode.<br>• Ordinal → frequencies, percentages, median and mode.<br>• Interval → mean, median, mode and standard deviation.<br>• Ratio → mean, median, mode and standard deviation.<br><br><em>Example:</em> calculating the mean of nationality categories would not provide meaningful information because nationality is nominal data. Using inappropriate methods can produce misleading or meaningless conclusions. Researchers must identify the level of measurement before selecting statistical methods.'
+    }
+  ];
+
+  /* ── Chapter 5 – Descriptive Statistics ── */
+  QUIZ_BANK['EC2119']['Section B – Descriptive Statistics'] = [
+    {
+      type: 'written',
+      q: 'Explain the properties of the mean, median and mode. Discuss the advantages and limitations of each measure of central tendency.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Mean:</strong> sum of all observations divided by number of observations. Uses every value; useful for further analysis. Sensitive to extreme values and outliers.<br><br><strong>Median:</strong> the middle value when arranged in order. Less affected by extreme values; useful for skewed distributions. Does not use the magnitude of every observation.<br><br><strong>Mode:</strong> the most frequently occurring value. Can be used with categorical data. A dataset may have multiple modes or no unique mode.<br><br>The most appropriate measure depends on the type and distribution of the data.'
+    },
+    {
+      type: 'written',
+      q: 'Explain why the mean and median may give different impressions of the typical value in a dataset. Use examples to illustrate your answer.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Mean</strong> uses every observation and is influenced by extreme values. <strong>Median</strong> represents the middle observation and is less affected by outliers.<br><br><em>Example:</em> five annual incomes: €20,000; €25,000; €30,000; €35,000; €200,000.<br>• Mean = €62,000.<br>• Median = €30,000.<br><br>The very high income pulls the mean upwards, making it less representative of what most individuals earn. The median provides a more representative measure of typical income in a positively skewed distribution. Researchers should examine both statistics to gain a better understanding of the data.'
+    },
+    {
+      type: 'written',
+      q: 'Discuss the effect of extreme values (outliers) on the mean, median and mode. Explain which measure of central tendency would be most appropriate for analysing household incomes and why.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Effect of outliers:</strong><br>• Mean – strongly affected because it uses every observation.<br>• Median – less affected; represents the middle observation.<br>• Mode – generally unaffected by isolated outliers; depends on frequency.<br><br><strong>Household income:</strong> typically positively skewed because a small number of households earn extremely high incomes. These high incomes pull the mean upwards, potentially creating a misleading impression of typical household income. The median is generally more appropriate because it is less influenced by extreme incomes.'
+    },
+    {
+      type: 'written',
+      q: 'Explain what the standard deviation measures. Discuss how it can be used to interpret the spread or variability of observations within a dataset.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Standard deviation</strong> is a measure of dispersion indicating how spread out observations are around the mean.<br>• Low standard deviation – observations are generally concentrated close to the mean.<br>• High standard deviation – greater variability.<br>• Standard deviation of zero – all observations are identical.<br><br>It is expressed in the same units as the original data.<br><br><em>Example:</em> two groups of students may have the same average exam result but different standard deviations. The group with the higher standard deviation has greater variability in performance. Standard deviation should be examined alongside the mean to provide a more complete understanding of a distribution.'
+    },
+    {
+      type: 'written',
+      q: 'Two countries have the same average household income but very different standard deviations. Explain what this tells us about the distribution of household incomes in the two countries.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Country with higher standard deviation:</strong><br>• Greater variability in household incomes.<br>• Larger deviations from average income.<br>• Less concentrated income distribution.<br><br><strong>Country with lower standard deviation:</strong><br>• Less variability.<br>• Household incomes generally closer to the mean.<br>• More concentrated income distribution.<br><br>A higher standard deviation may suggest larger income differences, but additional measures such as the Gini coefficient should be examined to assess inequality. Average income alone does not provide a complete picture of income distribution.'
+    },
+    {
+      type: 'written',
+      q: 'Explain the difference between measures of central tendency and measures of dispersion. Discuss why both are important when describing and interpreting a dataset.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Measures of central tendency</strong> – describe the central or typical value.<br><em>Examples:</em> mean, median, mode.<br><br><strong>Measures of dispersion</strong> – describe how spread out observations are.<br><em>Examples:</em> range, variance, standard deviation, interquartile range.<br><br><strong>Why both matter:</strong> datasets may have identical averages but very different levels of variability. For example, two countries may have the same mean household income but different standard deviations, indicating different income distributions. Examining both provides a more comprehensive understanding and prevents misleading conclusions.'
+    }
+  ];
+
+  /* ── Chapter 6 – Skewness and Distributions ── */
+  QUIZ_BANK['EC2119']['Section B – Skewness'] = [
+    {
+      type: 'written',
+      q: 'Explain what is meant by skewness in a distribution. Distinguish between positively skewed, negatively skewed and symmetrical distributions, using examples to illustrate your answer.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Skewness</strong> measures the degree and direction of asymmetry in a distribution.<br><br><strong>Positively skewed</strong> – long tail to the right; extreme high values pull the mean upwards; typically mean &gt; median &gt; mode. <em>Example:</em> household incomes.<br><br><strong>Negatively skewed</strong> – long tail to the left; extreme low values pull the mean downwards; typically mean &lt; median &lt; mode. <em>Example:</em> results from an easy examination.<br><br><strong>Symmetrical</strong> – balanced distribution; both tails similar; mean, median and mode are equal in a symmetric unimodal distribution. <em>Example:</em> an ideal normal distribution.<br><br>Skewness helps researchers interpret the shape of data and select appropriate measures of central tendency.'
+    },
+    {
+      type: 'written',
+      q: 'Explain how the relationship between the mean and median can provide information about the skewness of a distribution. Use examples to support your answer.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Relationship between mean and median:</strong><br>• Mean &gt; Median → suggests positive skewness.<br>• Mean &lt; Median → suggests negative skewness.<br>• Mean = Median → consistent with symmetry (but does not prove it).<br><br><em>Example:</em> household incomes are typically positively skewed because high-income earners pull the mean above the median.<br><br><strong>Pearson\'s coefficient of skewness:</strong><br>Skewness = 3 × (Mean − Median) ÷ Standard deviation.<br>Provides information about the direction and degree of skewness.'
+    },
+    {
+      type: 'written',
+      q: 'A researcher finds that the distribution of household incomes is positively skewed. Explain what this means and discuss the implications for interpreting the mean and median household income.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Positively skewed income distribution:</strong><br>• Long right-hand tail caused by a relatively small number of extremely high incomes.<br>• Most households have lower or moderate incomes.<br>• High incomes pull the mean upwards; mean is generally higher than the median.<br><br><strong>Implications:</strong><br>The mean may provide a misleading impression of the income of a typical household. The median is less affected by extremely high incomes and is generally a more representative measure. Researchers should also consider measures of dispersion and inequality when examining household income distributions.'
+    },
+    {
+      type: 'written',
+      q: 'Two datasets have identical means but different standard deviations and levels of skewness. Explain why these datasets may represent very different distributions and discuss the importance of examining more than one descriptive statistic.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Identical means do not indicate identical distributions.</strong><br><br>Different standard deviations indicate different levels of variability:<br>• Higher SD → greater spread.<br>• Lower SD → observations closer to the mean.<br><br>Different skewness indicates different shapes:<br>• Positive skewness → longer right-hand tail.<br>• Negative skewness → longer left-hand tail.<br><br>Two datasets with the same mean may differ substantially in spread, shape and extreme values. Examining the mean, median, standard deviation and skewness together provides a more complete understanding of the data.'
+    }
+  ];
+
+  /* ── Chapter 7 – Graphs and Data Presentation ── */
+  QUIZ_BANK['EC2119']['Section B – Graphs and Presentation'] = [
+    {
+      type: 'written',
+      q: 'Explain the circumstances in which bar charts, pie charts, line graphs and scatter plots are most appropriate. Use examples to support your answer.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Bar chart</strong> – comparing categories using separate bars. <em>Example:</em> unemployment rates across countries.<br><br><strong>Pie chart</strong> – showing proportions or percentages of a whole. <em>Example:</em> household expenditure categories.<br><br><strong>Line graph</strong> – identifying trends and changes over time. <em>Example:</em> inflation rates from 2000 to 2025.<br><br><strong>Scatter plot</strong> – examining relationships between two numerical variables. <em>Example:</em> income and life expectancy. Can identify direction and strength of relationships, but correlation does not imply causation.<br><br>The choice of graph should depend on the type of data and the purpose of the analysis.'
+    }
+  ];
+
+  /* ── Chapter 8 – Poverty, Deprivation and Social Exclusion ── */
+  QUIZ_BANK['EC2119']['Section B – Poverty and Deprivation'] = [
+    {
+      type: 'written',
+      q: 'Distinguish between absolute and relative poverty. Discuss the advantages and limitations of using each approach to measure poverty.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Absolute poverty</strong> – individuals lack sufficient resources to meet basic human needs (food, water, clothing, shelter).<br><em>Advantages:</em> identifies severe hardship; measures whether basic needs are satisfied; tracks improvements against a fixed standard.<br><em>Limitations:</em> may ignore differences in living standards between societies; does not fully capture social exclusion.<br><br><strong>Relative poverty</strong> – individuals have insufficient resources compared with wider society\'s living standards.<br><em>Advantages:</em> reflects living standards within a society; recognises social and economic disadvantage.<br><em>Limitations:</em> poverty threshold changes with median income; may not reflect improvements in absolute living standards.<br><br>Both approaches provide useful but different information about poverty.'
+    },
+    {
+      type: 'written',
+      q: 'Explain how the at-risk-of-poverty rate is calculated in Ireland and the European Union. Discuss the advantages and limitations of using a threshold based on 60% of median equivalised disposable income.',
+      marksLabel: 'Section B',
+      scheme: '<strong>At-risk-of-poverty rate</strong> – percentage of individuals whose equivalised disposable household income is below 60% of the national median.<br><br><em>Equivalised disposable income</em> = household income after direct taxes and including transfers, adjusted for household size and composition.<br><br><em>Example:</em> if median = €30,000 → threshold = €18,000. Individuals below €18,000 are at risk of poverty.<br><br><strong>Advantages:</strong> accounts for household size; reflects relative living standards; allows comparisons over time and between countries.<br><br><strong>Limitations:</strong> does not directly measure material hardship; changes when median income changes; does not account for living costs, wealth or household circumstances. Income poverty should be examined alongside deprivation indicators.'
+    },
+    {
+      type: 'written',
+      q: 'Explain why income alone may not provide a complete picture of poverty. Discuss how measures of material and social deprivation can contribute to our understanding of living standards.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Income alone is insufficient because</strong> households with similar incomes may experience different living conditions due to: housing costs; household size; health expenses; debt; savings; access to public services.<br><br><strong>Material and social deprivation</strong> measures examine whether individuals can afford goods, services and activities considered necessary for an acceptable standard of living.<br><em>Examples:</em> heating their home adequately; purchasing suitable clothing; affording adequate meals; participating in social activities; meeting unexpected expenses.<br><br>Deprivation measures provide direct information about actual living conditions and financial hardship. Combining income and deprivation measures provides a more comprehensive understanding of poverty.'
+    },
+    {
+      type: 'written',
+      q: 'Distinguish between the at-risk-of-poverty rate, the deprivation rate and the consistent poverty rate. Explain why these measures may produce different estimates of poverty within the same country.',
+      marksLabel: 'Section B',
+      scheme: '<strong>At-risk-of-poverty rate</strong> – percentage of individuals with equivalised disposable income below 60% of the national median.<br><br><strong>Deprivation rate</strong> (Ireland\'s basic deprivation measure) – percentage of individuals unable to afford at least two of the 11 specified basic deprivation items.<br><br><strong>Consistent poverty rate</strong> – percentage of individuals who are both at risk of poverty and experiencing enforced basic deprivation.<br><br><strong>Why different estimates arise:</strong> an individual with low income may have savings allowing them to avoid deprivation. Another may have income above the threshold but experience hardship due to high living costs. Consistent poverty combines income poverty with actual deprivation, identifying those experiencing both forms of disadvantage.'
+    },
+    {
+      type: 'written',
+      q: 'Discuss the concept of social exclusion and explain how it differs from income poverty. Use examples to illustrate your answer.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Social exclusion</strong> – individuals being unable to participate fully in the economic, social and cultural activities of society.<br><br><strong>Income poverty</strong> focuses primarily on insufficient financial resources. Social exclusion is broader.<br><br><strong>Examples of social exclusion:</strong><br>• Limited access to education.<br>• Limited employment opportunities.<br>• Inadequate healthcare access.<br>• Social isolation.<br>• Inability to participate in recreational activities.<br>• Lack of access to transport or digital services.<br><br>Individuals may experience social exclusion even when income is above the poverty threshold. Social exclusion can result from financial hardship, discrimination, disability or geographical isolation. Examining social exclusion alongside income poverty provides a broader understanding of disadvantage.'
+    }
+  ];
+
+  /* ── Chapter 9 – Income Inequality, Gini Coefficient and Lorenz Curve ── */
+  QUIZ_BANK['EC2119']['Section B – Income Inequality'] = [
+    {
+      type: 'written',
+      q: 'Distinguish between poverty and income inequality. Explain why a country may experience falling poverty while income inequality remains high.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Poverty</strong> – individuals have insufficient resources to achieve an acceptable standard of living.<br><strong>Income inequality</strong> – how unevenly income is distributed throughout the population.<br><br>Poverty focuses on individuals experiencing financial hardship; inequality examines differences across the entire income distribution.<br><br><strong>Why poverty can fall while inequality remains high:</strong> incomes of poorer households may increase sufficiently to reduce hardship, but higher-income households continue to receive a disproportionately large share of total income. Economic growth does not necessarily benefit all individuals equally. Both poverty and inequality indicators should be examined when assessing economic and social progress.'
+    },
+    {
+      type: 'written',
+      q: 'Explain what the Gini coefficient measures and how it is interpreted.',
+      marksLabel: 'Section B',
+      scheme: '<strong>The Gini coefficient</strong> is a statistical measure of inequality in the distribution of income.<br><br>Measured on a scale from 0 to 1 (or 0 to 100 in Eurostat):<br>• 0 = perfect equality (everyone receives an equal share).<br>• 1 = perfect inequality (one individual receives all income).<br>• Higher value → greater income inequality.<br>• Lower value → lower income inequality.<br><br>The Gini coefficient can be derived from the Lorenz curve and allows comparisons between countries and over time. It measures inequality rather than average income or poverty directly.'
+    },
+    {
+      type: 'written',
+      q: 'Explain the purpose of the Lorenz curve and describe how it illustrates the distribution of income within a population.',
+      marksLabel: 'Section B',
+      scheme: '<strong>The Lorenz curve</strong> is a graphical representation of income inequality.<br><br>• Horizontal axis – cumulative percentage of the population (poorest to richest).<br>• Vertical axis – cumulative percentage of total income received.<br>• 45-degree diagonal line – line of perfect equality.<br><br>If income were distributed equally, 20% of the population would receive 20% of income, and so on.<br><br>The Lorenz curve generally lies below the line of perfect equality. The further the curve lies from the diagonal, the greater the degree of income inequality. The closer it lies to the diagonal, the more equally income is distributed.<br><br>The Gini coefficient is calculated using the area between the Lorenz curve and the line of perfect equality relative to the total area beneath the equality line.'
+    },
+    {
+      type: 'written',
+      q: 'Explain why two countries with similar average incomes may have very different levels of income inequality. Discuss the importance of examining the distribution of income when assessing living standards.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Average income does not reveal distribution.</strong><br><br>One country with the same average may have:<br>• Greater income differences.<br>• More high-income earners.<br>• A larger proportion of low-income households.<br>• A higher Gini coefficient.<br><br>The other country may have income distributed more equally throughout the population.<br><br><strong>Researchers should examine:</strong> median income; standard deviation; income distribution; Gini coefficient; poverty rates; material deprivation rates.<br><br>Examining income distribution provides a more comprehensive understanding of living standards than relying on average income alone.'
+    },
+    {
+      type: 'written',
+      q: 'Explain how poverty and income inequality can be measured. Discuss why relying on a single measure may not provide a complete picture of economic and social conditions.',
+      marksLabel: 'Section B',
+      scheme: '<strong>Poverty measures:</strong><br>• Absolute poverty – ability to meet basic human needs.<br>• Relative poverty – living standards compared with wider society.<br>• At-risk-of-poverty rate – income below 60% of national median equivalised disposable income.<br>• Deprivation rate – inability to afford specified essential goods and services.<br>• Consistent poverty – both income poverty and enforced basic deprivation.<br><br><strong>Inequality measures:</strong><br>• Gini coefficient – measures the degree of income inequality.<br>• Lorenz curve – graphically illustrates income distribution.<br>• Income shares – proportion of income received by different groups.<br><br>Relying on one measure may conceal important differences. Poverty may decline while inequality remains high, or individuals above the poverty threshold may still experience deprivation. Using multiple indicators provides a more comprehensive understanding.'
+    }
+  ];
+
+})();
