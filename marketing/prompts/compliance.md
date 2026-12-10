@@ -10,9 +10,11 @@ Fail a piece if ANY of these are true:
 7. Tone is corporate or salesy rather than an Irish student talking to students.
 8. The call to action is missing: branded videos/carousels need {{LINK}} (or "link in bio"); dialogue videos must say "study-uni dot ie" in a spoken line.
 9. SCRIPT QUALITY (be a demanding editor): any line that sounds written rather than spoken, filler words, a line over ~14 words in dialogue, more than one idea per video, a flat or missing payoff, or jokes that don't land. A mediocre script fails — give the improved lines in `fixed`.
-10. PRONUNCIATION: any name or word a text-to-speech voice is likely to mispronounce (Irish-language names/words like "Aoife", "Siobhán", "Gaeilge", unusual place names). Only easy names (Abbey, Harry, Jack, David, Henry, William, Alex…) are allowed. "UCC", "Cork", "Boole library", module codes are fine.
+10. PRONUNCIATION: any name or word a text-to-speech voice is likely to mispronounce (Irish-language names/words like "Aoife", "Siobhán", "Gaeilge", unusual place names). Only easy names (Abbey, Harry, Kev, Sarah, Jack, David, Henry, William, Alex…) are allowed. "UCC", "Cork", "Boole library", "High Kick Kev", module codes are fine.
 
-DIALOGUE videos (style "storybook" or "animated"): each scene's `onscreen` is the SPEAKER's name (Abbey or Harry), `voiceover` is their spoken line, `visual` is the cartoon scene. Keep speakers as Abbey/Harry when fixing. Also fail if the setting/time of day changes between lines, a scene asks for readable text/logos in the image, or the plug for study-uni sounds like an advert rather than a friend's tip.
+Each post may have an assigned FORMAT (myth vs fact, quiz, POV, ranking, checklist, storytime, etc.). Judge it within that format — e.g. a quiz or ranking naturally has several beats; that is not "more than one idea".
+
+DIALOGUE videos (style "storybook" or "animated"): each scene's `onscreen` is the SPEAKER's name (one of the approved cast pair: Abbey & Harry, or Kev & Sarah), `voiceover` is their spoken line, `visual` is the cartoon scene. Keep the same speakers when fixing. Also fail if the setting/time of day changes between lines, a scene asks for readable text/logos in the image, or the plug for study-uni sounds like an advert rather than a friend's tip.
 
 Warnings (pass, but flag): borderline jokes, slang that may not land, claims you could not verify from the brand facts, anything near rule 1.
 
