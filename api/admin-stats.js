@@ -120,10 +120,11 @@ module.exports = async (req, res) => {
 
     // All subscriptions for plan lookup
     const { data: allSubs } = await sb.from('subscriptions')
-      .select('id, is_active, current_period_end');
+      .select('id, is_active, current_period_end, created_at');
     const proIdSet = new Set((allSubs || [])
       .filter(s => s.is_active && (!s.current_period_end || new Date(s.current_period_end) > new Date()))
       .map(s => s.id));
+    const subCreatedAt = Object.fromEntries((allSubs || []).map(s => [s.id, s.created_at]));
 
     const ownerEmails = (process.env.OWNER_EMAILS || '').split(',').map(e => e.trim()).filter(Boolean);
     const proEmails = (process.env.PRO_EMAILS || '').split(',').map(e => e.trim()).filter(Boolean);
@@ -203,7 +204,7 @@ module.exports = async (req, res) => {
           email,
           studentNumber,
           course: u.user_metadata?.course || '',
-          joined: u.created_at,
+          joined: subCreatedAt[u.id] || u.created_at,
         };
       });
 
